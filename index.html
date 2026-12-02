@@ -23,7 +23,9 @@
             paper: '#f5f2eb',
             cyan: { 400: '#22d3ee', 500: '#06b6d4' },
             rose: { 400: '#fb7185', 500: '#f43f5e', 600: '#e11d48' },
+            violet: { 400: '#a78bfa', 500: '#8b5cf6' },
             amber: { 400: '#fbbf24', 500: '#f59e0b' },
+            emerald: { 400: '#34d399', 500: '#10b981' }
           },
           fontFamily: {
             serif: ['"Noto Serif SC"', '"Playfair Display"', 'Georgia', 'serif'],
@@ -228,17 +230,6 @@
       color: #c4b5fd;
       box-shadow: 0 0 24px rgba(139, 92, 246, 0.28);
     }
-    .deep-tab-btn.active {
-      background: rgba(245, 158, 11, 0.2);
-      border-color: #f59e0b;
-      color: #fcd34d;
-      box-shadow: 0 0 24px rgba(245, 158, 11, 0.28);
-    }
-    .driver-card.active {
-      border-color: rgba(251, 191, 36, 0.65);
-      background: linear-gradient(135deg, rgba(245, 158, 11, 0.16) 0%, rgba(15, 20, 32, 0.85) 100%);
-      box-shadow: 0 18px 45px rgba(245, 158, 11, 0.18);
-    }
 
     ::-webkit-scrollbar { width: 6px; }
     ::-webkit-scrollbar-track { background: #07080c; }
@@ -385,8 +376,95 @@
           femaleAge: 26.5,
           ageSource: '湖南省人口统计抽样口径（低房价收入比有效缓冲青年安居准备期）',
           summary: '全国闻名的“稳房价”标杆省会，房价收入比仅约6.5倍，租金收入比低于全国50城均值，印证了居住成本受控对婚龄推迟的缓冲效应。'
+        },
+        {
+          name: '广州 (广东)',
+          province: '广东省',
+          tier: '一线核心 · 供给相对均衡',
+          color: '#ec4899',
+          housingToIncome: 16.2,
+          rentToIncome: 18.50,
+          childcareCostYuan: 705720,
+          childcareCostWan: 70.57,
+          officialMarriageAge: 28.42,
+          maleAge: 29.13,
+          femaleAge: 27.72,
+          ageSource: '广东省妇联/民政统计披露（男29.13岁 / 女27.72岁）；2024房价收入比按麟评/易居口径',
+          summary: '四大一线城市中购房门槛相对温和，但仍高于百城均值（10.3x）；庞大的年轻外来人口在一定程度上拉低了全市平均初婚年龄。'
+        },
+        {
+          name: '苏州 (江苏)',
+          province: '江苏省',
+          tier: '强二线 · 制造业重镇',
+          color: '#38bdf8',
+          housingToIncome: 12.8,
+          rentToIncome: 16.40,
+          childcareCostYuan: 720616,
+          childcareCostWan: 72.06,
+          officialMarriageAge: 27.80,
+          maleAge: 28.40,
+          femaleAge: 27.20,
+          ageSource: '苏州市民政局2023年度婚姻登记统计（男初婚28.4岁 / 女初婚27.2岁）',
+          summary: '江苏0–17岁养育成本72.06万元，2023—2024年苏州初婚均值稳定在27.8岁左右，呈现稳步后移趋势。'
+        },
+        {
+          name: '宁波 (浙江)',
+          province: '浙江省',
+          tier: '强二线 · 计划单列市',
+          color: '#fbbf24',
+          housingToIncome: 9.9,
+          rentToIncome: 17.20,
+          childcareCostYuan: 854942,
+          childcareCostWan: 85.49,
+          officialMarriageAge: 27.95,
+          maleAge: 28.80,
+          femaleAge: 27.10,
+          ageSource: '宁波市民政局婚姻大数据披露（初婚男28.8岁 / 女27.1岁）；人大国发院2024房价收入比9.91',
+          summary: '房价收入比回落至9.9倍，但浙江省0–17岁养育成本高达85.49万元（全国第三），高育儿预期仍支撑晚婚倾向。'
+        },
+        {
+          name: '武汉 (湖北)',
+          province: '湖北省',
+          tier: '华中核心 · 结构性离群样本',
+          color: '#a855f7',
+          housingToIncome: 9.5,
+          rentToIncome: 15.80,
+          childcareCostYuan: 538312,
+          childcareCostWan: 53.83,
+          officialMarriageAge: 30.50,
+          maleAge: 31.00,
+          femaleAge: 30.00,
+          ageSource: '武汉市民政局婚姻登记披露（初婚均值男约31岁 / 女约30岁）；养育成本取全国均值53.83万参考',
+          summary: '关键结构性离群样本：房价收入比仅9.5倍，但因百万在校大学生与高学历/体制内就业集聚，初婚年龄仍高达30.5岁，揭示出房价之外的学历延迟效应。'
+        },
+        {
+          name: '郑州 (河南)',
+          province: '河南省',
+          tier: '中部枢纽 · 人口大省省会',
+          color: '#2dd4bf',
+          housingToIncome: 9.0,
+          rentToIncome: 14.20,
+          childcareCostYuan: 538312,
+          childcareCostWan: 53.83,
+          officialMarriageAge: 28.50,
+          maleAge: 29.00,
+          femaleAge: 28.00,
+          ageSource: '河南省民政部门2024披露郑州初婚登记均龄（男29岁 / 女28岁）；养育成本取全国均值53.83万参考',
+          summary: '2024年房价收入比回落至9倍左右，居住门槛相对可控，初婚年龄处于全国中游水平。'
         }
       ],
+
+      // 3B. 2024年全国31省市人均可支配收入（国家统计局2024统一口径，单位：元）
+      provincialIncome2024: {
+        '上海市': 88366, '北京市': 85415, '浙江省': 67013, '江苏省': 55415,
+        '天津市': 53581, '广东省': 51474, '福建省': 47857, '山东省': 42077,
+        '内蒙古自治区': 40077, '辽宁省': 39844, '重庆市': 39713, '湖南省': 37679,
+        '湖北省': 36947, '安徽省': 36782, '江西省': 36007, '海南省': 34829,
+        '河北省': 34655, '四川省': 34325, '陕西省': 33905, '宁夏回族自治区': 33355,
+        '山西省': 32441, '河南省': 31552, '西藏自治区': 31358, '吉林省': 31318,
+        '黑龙江省': 31296, '广西壮族自治区': 31125, '新疆维吾尔自治区': 30899,
+        '青海省': 30117, '云南省': 29932, '贵州省': 28561, '甘肃省': 26612
+      },
 
       // 4. 职场工时与女性婚育挤压（国家统计局 + 智联招聘2024权威调研）
       workplaceAndGender: {
@@ -403,81 +481,6 @@
         ],
         femalePercentages: [49.6, 48.8, 33.1, 32.2, 13.0, 6.9],
         malePercentages:   [44.8, 11.5, 9.2,  17.4, 2.9,  4.7]
-      },
-
-      // 4.5 深层本质维度：就业与岗位稳定性、高等教育延长、青年失业率周期、流动人口与托育缺口
-      deepStructuralDrivers: {
-        // 维度A：青年婚育前置条件权重 & 就业求稳倾向（中国人民大学人口与发展研究中心 / 智联招聘2024就业力报告 / 国家卫健委）
-        prerequisiteFactors: [
-          '1. 就业与岗位稳定性：\n拥有稳定工作与可持续收入预期',
-          '2. 毕业生求稳倾向：\n2024应届生首选国企/政府事业编合计',
-          '3. 居住安全边界：\n具备独立住房或稳定长租保障',
-          '4. 育儿现金流底盘：\n具备抚养子女基础储蓄与家庭支持',
-          '5. 普惠托育缺口：\n3岁以下家庭面临托位紧缺比例',
-          '6. 青年就业摩擦峰值：\n2024年8月16–24岁调查失业率'
-        ],
-        prerequisiteValues: [76.4, 69.9, 61.8, 58.2, 56.3, 18.8],
-        prerequisiteSources: [
-          '中国人民大学人口与发展研究中心青年婚育意愿实证调查（居首）',
-          '智联招聘《2024大学生就业力调研报告》（国企47.7% + 政府/事业22.2%）',
-          '中国人民大学人口与发展研究中心 & 贝壳新青年居住调查',
-          '育娲人口研究《中国生育成本报告2024版》及青年生育意愿调查',
-          '国务院《关于推进托育服务工作情况的报告》(2024)：实际入托率仅7.86%',
-          '国家统计局2024年8月分年龄组城镇调查失业率（不含在校生）'
-        ],
-        // 维度B：《中国人口普查年鉴-2020》分受教育程度平均初婚年龄 & 高等教育毛入学率
-        educationLevels: ['初中及以下', '高中/中专', '大学专科', '大学本科', '研究生'],
-        eduTotalAge:  [22.92, 24.42, 25.43, 26.30, 26.97],
-        eduMaleAge:   [24.16, 25.31, 26.07, 26.95, 27.56],
-        eduFemaleAge: [21.65, 23.38, 24.78, 25.68, 26.41],
-        // 维度C：国家统计局2024年1—12月分年龄段城镇调查失业率（不含在校生，100%官方月度公报值）
-        months2024: ['24年1月', '2月', '3月', '4月', '5月', '6月', '7月', '8月', '9月', '10月', '11月', '12月'],
-        youthUnemployment16to24: [14.6, 15.3, 15.3, 14.7, 14.2, 13.2, 17.1, 18.8, 17.6, 17.1, 16.1, 15.7],
-        primeMarriageUnemployment25to29: [6.2, 6.4, 7.2, 7.1, 6.6, 6.4, 6.5, 6.9, 6.7, 6.8, 6.7, 6.6],
-        overallUrbanUnemployment: [5.2, 5.3, 5.2, 5.0, 5.0, 5.0, 5.2, 5.3, 5.1, 5.0, 5.0, 5.1],
-        // 五大深层诱因卡片详情
-        driverCards: [
-          {
-            id: 'job',
-            rank: '01',
-            title: '就业及岗位稳定性：压倒房价的“第一婚育锚点”',
-            metric: '76.4% 视为首要前提 · 69.9% 毕业生求稳',
-            source: '国家统计局2024分年龄组失业率公报 / 智联招聘《2024大学生就业力调研报告》 / 中国人民大学人口与发展研究中心',
-            detail: '房价与房租只是婚育成本的“分子”，而岗位稳定性与收入预期则是“分母”。2024年16–24岁青年调查失业率在13.2%–18.8%高位波动，25–29岁初婚主力段失业率（6.1%–7.2%）亦高于社会均值；全国灵活就业人员达2亿人。高达76.4%的受访青年将“工作与收入稳定”列为结婚第一前提（高于买房的61.8%），69.9%的应届生首选国企（47.7%）与机关事业编（22.2%）——当职业生涯缺乏远期确定性，推迟长周期家庭契约是最理性的防御。'
-          },
-          {
-            id: 'edu',
-            rank: '02',
-            title: '高等教育年限扩张：人生起步线整体后移4.05年',
-            metric: '高教毛入学率 26.5%→60.2% · 研究生初婚 26.97岁',
-            source: '教育部《全国教育事业发展统计公报》 / 国家统计局《中国人口普查年鉴-2020》长表卷',
-            detail: '我国高等教育毛入学率从2010年的26.5%跃升至2023—2024年的60.2%，2024年高校毕业生达1179万人。七普实测显示：研究生平均初婚年龄（26.97岁，女26.41岁）比初中及以下群体（22.92岁，女21.65岁）整整晚了4.05年，且学历越高男女初婚年龄差越小（研究生仅差1.15岁）。“本硕深造+3至5年职场立业期”直接将初婚窗口推至28—30岁。'
-          },
-          {
-            id: 'migration',
-            rank: '03',
-            title: '3.76亿人口大流动：异乡“原子化”与婚恋匹配摩擦',
-            metric: '流动人口 3.76亿 (+69.73%) · 跨省流动 1.25亿',
-            source: '国务院第七次全国人口普查领导小组办公室《第七次全国人口普查公报（第七号）》',
-            detail: '十年间全国流动人口激增69.73%至3.76亿人。在一二线城市打拼的青年脱离了家乡熟人社会的婚恋介绍网络，陷入“合租通勤—工位加班”的原子化生存状态，跨阶层、跨户籍的婚恋搜寻与信任建立成本成倍攀升。'
-          },
-          {
-            id: 'childcare',
-            rank: '04',
-            title: '0–3岁社会化托育缺口：双职工家庭的“照料断层”',
-            metric: '实际入托率仅 7.86% · 56.3% 面临托位紧缺',
-            source: '国务院《关于推进托育服务工作情况的报告》（2024年提请全国人大常委会审议）',
-            detail: '我国3岁以下婴幼儿实际入托率仅为7.86%，远低于OECD发达国家36%的平均水平。在缺乏社会化普惠托育且隔代照料受限于异地居住的背景下，生育往往意味着夫妻一方（绝大多数为女性）必须阶段性牺牲职业发展。'
-          },
-          {
-            id: 'ritual',
-            rank: '05',
-            title: '传统婚嫁礼俗溢价：彩礼与婚庆的“一次性现金流门槛”',
-            metric: '彩礼约合当地 3–6年 可支配收入 · 婚礼均值 15万+',
-            source: '中国人民大学人口与发展研究中心婚俗调研 / 谷雨数据全国彩礼调查',
-            detail: '在下沉市场与部分中西部、华东省份，除婚房首付外，10万—28万元不等的传统彩礼与婚宴开销构成了高昂的“一次性现金流门槛”，迫使刚步入职场、缺乏原生家庭大额资助的年轻男性大幅延长储蓄准备期。'
-          }
-        ]
       },
 
       // 5. 2010 vs 2024 青年人生时钟错位刻度（100% 实测锚点）
@@ -797,7 +800,7 @@
   <!-- Top Reading Progress Bar & Editorial Masthead -->
   <div class="fixed top-0 left-0 right-0 z-50">
     <div class="h-[3px] w-full bg-white/5">
-      <div id="scroll-progress" class="h-full bg-gradient-to-r from-rose-500 via-cyan-400 to-sky-500 scale-x-0"></div>
+      <div id="scroll-progress" class="h-full bg-gradient-to-r from-rose-500 via-cyan-400 to-violet-500 scale-x-0"></div>
     </div>
     <header class="backdrop-blur-xl bg-[#07080c]/80 border-b border-white/[0.07] px-6 py-3">
       <div class="max-w-7xl mx-auto flex items-center justify-between text-xs tracking-wider text-gray-400">
@@ -805,16 +808,14 @@
           <span class="px-2 py-0.5 rounded bg-rose-500 text-white font-mono text-[10px] font-bold tracking-widest uppercase">VISUAL ESSAY</span>
           <span class="font-serif italic text-gray-200 hidden sm:inline">The Delayed Red Booklet · 婚姻推迟背后的城市成本账单</span>
         </div>
-        <nav class="hidden lg:flex items-center gap-4 xl:gap-5 font-mono text-[11px]">
+        <nav class="hidden md:flex items-center gap-6 font-mono text-[11px]">
           <a href="#section-hero" class="hover:text-rose-400 transition-colors">00/序幕</a>
           <a href="#section-life-clock" class="hover:text-amber-300 transition-colors">01/青春时差尺</a>
           <a href="#section-trend" class="hover:text-cyan-400 transition-colors">02/十年曲线</a>
           <a href="#section-china-map" class="text-sky-400 hover:text-sky-300 font-semibold transition-colors">03/白蓝中国版图</a>
-          <a href="#section-cost" class="hover:text-rose-400 transition-colors">04/居住与育儿</a>
-          <a href="#section-workplace" class="hover:text-sky-400 transition-colors">05/工时与母职</a>
-          <a href="#section-deep-drivers" class="text-amber-300 hover:text-amber-200 font-semibold transition-colors">06/就业与深层本质</a>
-          <a href="#section-synthesis" class="text-rose-300 hover:text-rose-200 font-semibold transition-colors">07/时代与地域总结</a>
-          <a href="#section-references" class="hover:text-amber-400 transition-colors">08/权威信源</a>
+          <a href="#section-cost" class="hover:text-rose-400 transition-colors">04/百万育儿与房租</a>
+          <a href="#section-workplace" class="hover:text-violet-400 transition-colors">05/49h工时与母职</a>
+          <a href="#section-references" class="hover:text-emerald-400 transition-colors">06/权威信源</a>
         </nav>
       </div>
     </header>
@@ -976,12 +977,6 @@
                   <span class="font-bold text-zinc-900">女13.0% / 男2.9%</span>
                 </div>
                 <div class="text-[10px] text-zinc-500 -mt-1">↳ 智联招聘2024报告 (女性受冲击比例达男性 4.48倍)</div>
-
-                <div class="flex justify-between items-baseline pt-1">
-                  <span class="font-semibold text-zinc-800">06. 岗位稳定为首要前提 / 青年失业率峰值</span>
-                  <span class="font-bold text-rose-600">76.4% / 18.8%</span>
-                </div>
-                <div class="text-[10px] text-zinc-500 -mt-1">↳ 人大婚育调查第一锚点 &amp; 统计局24年8月16–24岁失业率</div>
               </div>
 
               <!-- Receipt Total & Cinnabar Stamp -->
@@ -1157,7 +1152,7 @@
             <span class="w-3.5 h-[2px] bg-rose-500 inline-block"></span> 30.0岁晚婚分水岭
           </span>
           <span class="hidden sm:inline text-gray-600">|</span>
-          <span class="hidden sm:inline text-amber-400">● 仅绘制官方已公开实测节点</span>
+          <span class="hidden sm:inline text-emerald-400">● 仅绘制官方已公开实测节点</span>
         </div>
       </div>
 
@@ -1280,7 +1275,7 @@
               <span class="text-amber-300 font-bold">● 结婚人口冠亚：</span>广东 102.38万人 / 河南 94.26万人
             </div>
             <div class="px-3 py-1.5 rounded-xl bg-slate-950/65 backdrop-blur-md border border-sky-300/30 text-[11px] font-mono text-sky-100 shadow-lg">
-              <span class="text-amber-300 font-bold">● 结婚率前三：</span>西藏 14.92‰ / 新疆 13.82‰ / 贵州 13.53‰
+              <span class="text-emerald-300 font-bold">● 结婚率前三：</span>西藏 14.92‰ / 新疆 13.82‰ / 贵州 13.53‰
             </div>
           </div>
 
@@ -1384,7 +1379,7 @@
                   <i data-lucide="HeartHandshake" class="w-3.5 h-3.5"></i>
                   <span>核心指标 B · 2024结婚率与结婚人口</span>
                 </span>
-                <span class="text-[11px] font-mono text-sky-400">《中国统计年鉴2025》实测</span>
+                <span class="text-[11px] font-mono text-emerald-400">《中国统计年鉴2025》实测</span>
               </div>
 
               <div class="grid grid-cols-2 sm:grid-cols-4 gap-2.5 mb-3">
@@ -1405,7 +1400,7 @@
                 </div>
                 <div class="p-2.5 rounded-xl bg-black/30 border border-white/[0.06]">
                   <span class="text-[11px] text-gray-400 block">粗结婚对数率</span>
-                  <span class="font-mono text-lg font-extrabold text-sky-400" id="map-prov-couple-rate">4.01‰</span>
+                  <span class="font-mono text-lg font-extrabold text-violet-400" id="map-prov-couple-rate">4.01‰</span>
                   <span class="text-[10px] font-mono text-gray-500 block">全国均值 4.34‰</span>
                 </div>
               </div>
@@ -1417,7 +1412,7 @@
                   <span class="text-rose-300 font-semibold" id="map-prov-remarry-text">再婚人数：19.19 万人 (18.7%)</span>
                 </div>
                 <div class="w-full h-3 rounded-full bg-rose-500/35 overflow-hidden flex p-0.5">
-                  <div id="map-prov-first-bar" class="h-full rounded-full bg-gradient-to-r from-sky-400 via-cyan-300 to-amber-300 transition-all duration-500" style="width: 81.3%"></div>
+                  <div id="map-prov-first-bar" class="h-full rounded-full bg-gradient-to-r from-sky-400 via-cyan-300 to-emerald-300 transition-all duration-500" style="width: 81.3%"></div>
                 </div>
               </div>
             </div>
@@ -1454,16 +1449,16 @@
       <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-end mb-14">
         <div class="lg:col-span-8 reveal-up">
           <div class="inline-flex items-center gap-2 text-xs font-mono uppercase tracking-widest text-rose-400 mb-3">
-            <span>CHAPTER 03 / HOUSING &amp; CHILDCARE COST MATRIX (r = 0.9450)</span>
+            <span>CHAPTER 03 / EXPANDED REGRESSION &amp; ROBUSTNESS CHECK (N = 12 / N = 31)</span>
           </div>
           <h2 class="font-serif text-3xl sm:text-5xl font-bold text-white leading-tight">
             哪些城市“结婚最贵”？<br />
-            <span class="text-rose-400">34.8倍房价收入比与101万育儿账单的交叉回归</span>
+            <span class="text-rose-400">12城成本回归与31省2024全口径稳健性检验</span>
           </h2>
         </div>
         <div class="lg:col-span-4 reveal-up">
           <p class="font-hand text-2xl text-cyan-300 leading-snug">
-            “OLS回归实测：城市房价收入比与平均初婚年龄皮尔逊相关系数高达 r = 0.9450（R² = 0.893）。”
+            “扩充至12城样本后，房价收入比与初婚年龄呈显著正相关 r = 0.626（p = 0.029, 95% CI [0.08, 0.88]）；同时引入2024年31省统一口径交叉检验。”
           </p>
         </div>
       </div>
@@ -1471,17 +1466,36 @@
       <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
         <!-- Left 8 Cols: Bubble Scatter Chart + Dynamic Cost Pressure Meter -->
         <div class="lg:col-span-8 glass-card rounded-3xl p-4 sm:p-7 lg:sticky lg:top-20">
-          <div class="flex flex-wrap items-center justify-between gap-4 pb-4 mb-2 border-b border-white/[0.06]">
-            <div class="text-xs font-mono text-gray-300 flex items-center gap-2">
-              <span class="inline-block w-2.5 h-2.5 rounded-full bg-rose-500 animate-pulse"></span>
-              <span>X轴=2024房价收入比(倍) · Y轴=初婚年龄(岁) · 气泡大小=0–17岁养育成本(万元)</span>
+          <!-- Regression Mode Switcher -->
+          <div class="flex flex-wrap items-center justify-between gap-3 pb-4 mb-3 border-b border-white/[0.06]">
+            <div class="flex flex-wrap items-center gap-2">
+              <button id="btn-reg-city12" onclick="switchRegressionView('city12')" class="px-3.5 py-1.5 rounded-full text-xs font-mono font-semibold transition-all bg-rose-500/20 text-rose-300 border border-rose-500/40">
+                12城扩充截面回归 (N=12 · 含95%置信带)
+              </button>
+              <button id="btn-reg-prov31" onclick="switchRegressionView('prov31')" class="px-3.5 py-1.5 rounded-full text-xs font-mono font-semibold transition-all bg-white/[0.04] text-gray-400 border border-white/10 hover:text-white">
+                31省统一2024口径稳健性检验 (N=31)
+              </button>
             </div>
-            <span class="text-[11px] font-mono text-cyan-300 bg-cyan-500/15 px-2.5 py-1 rounded-full border border-cyan-500/30">
+            <span id="reg-axis-hint" class="text-[11px] font-mono text-cyan-300 bg-cyan-500/15 px-2.5 py-1 rounded-full border border-cyan-500/30">
               悬浮气泡或点击右侧拼贴卡对比城市账单
             </span>
           </div>
 
+          <!-- Statistical Significance & Confidence Interval Strip -->
+          <div id="reg-stats-strip" class="grid grid-cols-2 sm:grid-cols-5 gap-2 mb-3 p-3 rounded-2xl bg-white/[0.03] border border-white/[0.07] font-mono text-[11px]">
+            <div><span class="text-gray-500 block">样本量</span><span id="stat-n" class="text-white font-bold">N = 12 城市</span></div>
+            <div><span class="text-gray-500 block">Pearson r</span><span id="stat-r" class="text-rose-400 font-bold">0.6261</span></div>
+            <div><span class="text-gray-500 block">决定系数 R²</span><span id="stat-r2" class="text-cyan-400 font-bold">0.3920</span></div>
+            <div><span class="text-gray-500 block">显著性检验</span><span id="stat-p" class="text-emerald-400 font-bold">t = 2.54, p = 0.0294*</span></div>
+            <div class="col-span-2 sm:col-span-1"><span class="text-gray-500 block">r 的 95% 置信区间</span><span id="stat-ci" class="text-amber-300 font-bold">[0.081, 0.883]</span></div>
+          </div>
+
           <div id="chart-bubble" class="w-full h-[450px] sm:h-[490px]"></div>
+
+          <!-- Methodological Transparency Note -->
+          <div id="reg-method-note" class="mt-2 px-3.5 py-2.5 rounded-xl bg-amber-500/[0.06] border border-amber-500/20 text-[11px] text-gray-300 leading-relaxed font-mono">
+            <strong class="text-amber-300">方法论与口径透明说明：</strong> 原7城截面（r=0.945）易受小样本杠杆影响。扩充至12城后相关性仍显著（p=0.0294 &lt; 0.05），但武汉（房价收入比9.5x、初婚30.5岁）等结构性样本揭示出高学历与就业结构同样推迟婚龄；因地方民政初婚年龄公布年份不一（2020–2024），可切换上方「31省统一2024口径」查看《中国统计年鉴2025》全样本交叉验证。
+          </div>
 
           <!-- Creative Interactive Urban Cost Pressure Meter (城市成家压力仪表盘) -->
           <div id="bubble-selected-detail" class="mt-4 p-5 rounded-2xl bg-gradient-to-r from-white/[0.05] via-white/[0.02] to-transparent border border-white/10">
@@ -1505,7 +1519,7 @@
                 </div>
                 <div>
                   <span class="text-gray-500 block">租金收入比</span>
-                  <span id="detail-city-rent" class="text-lg font-extrabold text-sky-400">25.28%</span>
+                  <span id="detail-city-rent" class="text-lg font-extrabold text-violet-400">25.28%</span>
                 </div>
                 <div>
                   <span class="text-gray-500 block">初婚均值</span>
@@ -1531,7 +1545,7 @@
                   <span id="detail-pir-bar-label" class="text-cyan-300 font-bold">76.1% (百城均值 10.3年)</span>
                 </div>
                 <div class="w-full h-2 rounded-full bg-white/10 overflow-hidden">
-                  <div id="detail-pir-bar" class="h-full bg-gradient-to-r from-cyan-400 to-sky-500 transition-all duration-500" style="width: 76.1%"></div>
+                  <div id="detail-pir-bar" class="h-full bg-gradient-to-r from-cyan-400 to-violet-500 transition-all duration-500" style="width: 76.1%"></div>
                 </div>
               </div>
             </div>
@@ -1567,10 +1581,10 @@
 
           <!-- Staggered Card 02 -->
           <div data-city="深圳" class="city-card-trigger cursor-pointer glass-card rounded-2xl p-5 border-l-4 border-l-violet-500 lg:translate-x-2 -rotate-[1deg] hover:rotate-0 transition-all relative overflow-hidden group">
-            <span class="pointer-events-none select-none absolute -right-2 -bottom-4 font-mono font-black text-7xl text-white/[0.04] group-hover:text-sky-500/15 transition-colors">02</span>
+            <span class="pointer-events-none select-none absolute -right-2 -bottom-4 font-mono font-black text-7xl text-white/[0.04] group-hover:text-violet-500/15 transition-colors">02</span>
             <div class="flex items-center justify-between mb-1.5">
               <span class="font-serif font-bold text-base text-white">居住最贵极 · 深圳</span>
-              <span class="font-mono text-xs px-2 py-0.5 rounded bg-sky-500/20 text-sky-300 font-bold">房价收入比 34.8x</span>
+              <span class="font-mono text-xs px-2 py-0.5 rounded bg-violet-500/20 text-violet-300 font-bold">房价收入比 34.8x</span>
             </div>
             <p class="text-xs text-gray-300 leading-relaxed">
               2024年深圳房价收入比（34.8倍）与租金收入比（26.95%）双居全国第一，房租吞噬逾四分之一可支配收入。
@@ -1590,11 +1604,11 @@
           </div>
 
           <!-- Staggered Card 04 -->
-          <div data-city="长沙 (湖南)" class="city-card-trigger cursor-pointer glass-card rounded-2xl p-5 border-l-4 border-l-amber-400 lg:translate-x-1 -rotate-[0.8deg] hover:rotate-0 transition-all relative overflow-hidden group">
-            <span class="pointer-events-none select-none absolute -right-2 -bottom-4 font-mono font-black text-7xl text-white/[0.04] group-hover:text-amber-500/15 transition-colors">04</span>
+          <div data-city="长沙 (湖南)" class="city-card-trigger cursor-pointer glass-card rounded-2xl p-5 border-l-4 border-l-emerald-400 lg:translate-x-1 -rotate-[0.8deg] hover:rotate-0 transition-all relative overflow-hidden group">
+            <span class="pointer-events-none select-none absolute -right-2 -bottom-4 font-mono font-black text-7xl text-white/[0.04] group-hover:text-emerald-500/15 transition-colors">04</span>
             <div class="flex items-center justify-between mb-1.5">
               <span class="font-serif font-bold text-base text-white">房价友好对照组 · 长沙 &amp; 成都</span>
-              <span class="font-mono text-xs px-2 py-0.5 rounded bg-amber-500/20 text-amber-300 font-bold">房价收入比 6.5x–10.5x</span>
+              <span class="font-mono text-xs px-2 py-0.5 rounded bg-emerald-500/20 text-emerald-300 font-bold">房价收入比 6.5x–10.5x</span>
             </div>
             <p class="text-xs text-gray-300 leading-relaxed">
               长沙房价收入比仅约6.5倍，租金收入比12.10%低于全国均值，印证了稳房价对青年婚龄推迟的缓冲效应。
@@ -1616,7 +1630,7 @@
     <div class="max-w-7xl mx-auto relative z-10">
       <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 items-end mb-10">
         <div class="lg:col-span-7 reveal-up">
-          <div class="inline-flex items-center gap-2 text-xs font-mono uppercase tracking-widest text-sky-400 mb-3">
+          <div class="inline-flex items-center gap-2 text-xs font-mono uppercase tracking-widest text-violet-400 mb-3">
             <span>CHAPTER 04 / TIME POVERTY &amp; MOTHERHOOD PENALTY</span>
           </div>
           <h2 class="font-serif text-3xl sm:text-5xl font-bold text-white leading-tight">
@@ -1626,13 +1640,13 @@
         </div>
         <div class="lg:col-span-5 reveal-up">
           <!-- Creative Overtime Meter Strip -->
-          <div class="p-4 rounded-2xl bg-sky-500/10 border border-sky-400/30 rotate-1">
+          <div class="p-4 rounded-2xl bg-violet-500/10 border border-violet-400/30 rotate-1">
             <div class="flex justify-between text-xs font-mono mb-1.5">
               <span class="text-amber-300">《劳动法》周工时上限：44.0h</span>
               <span class="text-rose-400 font-bold">2024统计局实测：49.0h (+5.0h越界)</span>
             </div>
             <div class="w-full h-3 rounded-full bg-black/50 overflow-hidden flex items-center relative">
-              <div class="h-full bg-gradient-to-r from-cyan-400 to-sky-500" style="width: 82%"></div>
+              <div class="h-full bg-gradient-to-r from-cyan-400 to-violet-500" style="width: 82%"></div>
               <div class="h-full bg-rose-500 animate-pulse" style="width: 18%"></div>
             </div>
             <p class="text-[11px] font-mono text-gray-300 mt-2">
@@ -1660,7 +1674,7 @@
 
           <div class="mt-4 pt-3 border-t border-white/[0.06] flex flex-col sm:flex-row sm:items-center justify-between gap-2 text-[11px] font-mono text-gray-400">
             <div>
-              <span class="text-sky-400 font-semibold">[权威信源]</span>
+              <span class="text-violet-400 font-semibold">[权威信源]</span>
               智联招聘《2024中国女性职场现状调查报告》；国家统计局《全国企业就业人员周平均工作时间》（2018–2024）；民政部《民政事业发展统计公报》。
             </div>
             <div class="text-gray-500 shrink-0">100% 原始报告百分比与统计局实测工时</div>
@@ -1707,510 +1721,12 @@
   </section>
 
   <!-- =========================================================================
-       SECTION 4.5 (NEW CHAPTER 05): 穿透表象——为何“就业及岗位稳定性”才是婚育第一锚点？
-       （五大深层本质诱因：就业确定性 × 学历年限 × 3.76亿人口流动 × 7.86%托育缺口 × 婚俗现金流）
-  ========================================================================== -->
-  <section id="section-deep-drivers" class="relative py-28 sm:py-36 px-6 border-t border-white/[0.06] overflow-hidden">
-    <div data-parallax="75" class="hollow-watermark font-mono font-black text-[15vw] leading-none absolute top-12 left-0 select-none">
-      JOB CERTAINTY
-    </div>
-    <div class="pointer-events-none absolute top-1/3 right-1/4 w-[500px] h-[500px] rounded-full bg-amber-500/10 blur-[160px]"></div>
-
-    <div class="max-w-7xl mx-auto relative z-10">
-      <!-- Editorial Header -->
-      <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 items-end mb-12">
-        <div class="lg:col-span-8 reveal-up">
-          <div class="inline-flex items-center gap-2 text-xs font-mono uppercase tracking-widest text-amber-400 mb-3">
-            <i data-lucide="Layers" class="w-3.5 h-3.5"></i>
-            <span>CHAPTER 05 / BEYOND HOUSING: JOB STABILITY &amp; FIVE DEEP STRUCTURAL DRIVERS</span>
-          </div>
-          <h2 class="font-serif text-3xl sm:text-5xl font-bold text-white leading-tight">
-            为什么<span class="text-amber-400 underline decoration-wavy decoration-amber-400/60 underline-offset-8">就业与岗位稳定性</span><br />
-            才是决定青年敢不敢结婚的“第一锚点”？
-          </h2>
-        </div>
-        <div class="lg:col-span-4 reveal-up">
-          <div class="editorial-note p-4 rounded-r-xl -rotate-1 border-l-amber-400">
-            <div class="text-[11px] font-mono text-amber-300 uppercase mb-1">// 深度归因 · 从表面价格到制度本质</div>
-            <p class="font-hand text-xl text-gray-200 leading-snug">
-              “房价与房租只是婚育账单的‘分子’，而一份看得见未来五年现金流的稳定工作，才是撑起整个家庭契约的‘分母’。”
-            </p>
-          </div>
-        </div>
-      </div>
-
-      <!-- 3-Dimension Switcher Tabs -->
-      <div class="reveal-up flex flex-wrap items-center justify-between gap-4 mb-6">
-        <div class="flex flex-wrap items-center gap-2.5" id="deep-tab-group">
-          <button data-deepview="prerequisite" class="deep-tab-btn active px-4 py-2 rounded-full text-xs font-mono border border-white/10 text-gray-300 transition-all">
-            维度一：青年婚育前置条件权重 &amp; 69.9%毕业生求稳倾向 (工作稳定 76.4% 居首 &gt; 买房 61.8%)
-          </button>
-          <button data-deepview="unemployment" class="deep-tab-btn px-4 py-2 rounded-full text-xs font-mono border border-white/10 text-gray-300 transition-all">
-            维度二：国家统计局2024分年龄段城镇调查失业率实测 (16–24岁峰值 18.8% vs 25–29岁初婚段)
-          </button>
-          <button data-deepview="education" class="deep-tab-btn px-4 py-2 rounded-full text-xs font-mono border border-white/10 text-gray-300 transition-all">
-            维度三：七普分学历初婚年龄阶梯 (初中22.92岁 → 研究生26.97岁，高教毛入学率 60.2%)
-          </button>
-        </div>
-      </div>
-
-      <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
-        <!-- Left 7 Cols: ECharts Multi-Dimensional Deep Driver Chart + Interactive Inspector -->
-        <div class="lg:col-span-7 glass-card rounded-3xl p-4 sm:p-7 lg:sticky lg:top-20">
-          <div class="flex flex-wrap items-center justify-between gap-3 pb-3 mb-2 border-b border-white/[0.06]">
-            <span id="deep-chart-subtitle" class="text-xs font-mono text-amber-300">
-              ● 实证对比：工作与收入预期稳定（76.4%）超越购房（61.8%）成为青年步入婚姻第一前提
-            </span>
-            <span class="text-[11px] font-mono text-gray-400">点击右侧 5 大深层维度卡片切换解剖镜</span>
-          </div>
-
-          <div id="chart-deep-drivers" class="w-full h-[430px] sm:h-[460px]"></div>
-
-          <!-- Interactive Deep Factor Inspector Box -->
-          <div id="deep-driver-inspector" class="mt-4 p-5 rounded-2xl bg-gradient-to-br from-amber-500/15 via-charcoal to-obsidian border border-amber-400/35 relative overflow-hidden">
-            <div class="pointer-events-none select-none absolute -right-3 -bottom-6 font-mono font-black text-8xl text-amber-400/10" id="inspector-rank-watermark">01</div>
-            <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
-              <span class="text-[11px] font-mono uppercase tracking-widest text-amber-300" id="inspector-badge">
-                DEEP DRIVER 01 · 核心本质解剖
-              </span>
-              <span class="font-mono text-xs px-2.5 py-0.5 rounded-full bg-amber-400/20 text-amber-200 border border-amber-400/30 font-bold" id="inspector-metric">
-                76.4% 视为首要前提 · 69.9% 毕业生求稳
-              </span>
-            </div>
-            <h4 class="font-serif text-xl font-bold text-white mb-2" id="inspector-title">
-              就业及岗位稳定性：压倒房价的“第一婚育锚点”
-            </h4>
-            <p class="text-xs sm:text-sm text-gray-200 leading-relaxed mb-3" id="inspector-detail">
-              房价与房租只是婚育成本的“分子”，而岗位稳定性与收入预期则是“分母”。2024年16–24岁青年调查失业率在13.2%–18.8%高位波动，25–29岁初婚主力段失业率（6.1%–7.2%）亦高于社会均值；全国灵活就业人员达2亿人。高达76.4%的受访青年将“工作与收入稳定”列为结婚第一前提（高于买房的61.8%），69.9%的应届生首选国企（47.7%）与机关事业编（22.2%）——当职业生涯缺乏远期确定性，推迟长周期家庭契约是最理性的防御。
-            </p>
-            <div class="text-[11px] font-mono text-amber-300/80 pt-2 border-t border-white/10" id="inspector-source">
-              信源：国家统计局2024分年龄组失业率公报 / 智联招聘《2024大学生就业力调研报告》 / 中国人民大学人口与发展研究中心
-            </div>
-          </div>
-        </div>
-
-        <!-- Right 5 Cols: 5 Staggered Deep Structural Factor Cards -->
-        <div class="lg:col-span-5 space-y-4">
-          <!-- Factor 01: Job & Income Stability -->
-          <div data-driver-idx="0" data-target-view="prerequisite" class="driver-card active cursor-pointer glass-card rounded-2xl p-5 border-l-4 border-l-amber-400 lg:-ml-3 rotate-[0.6deg] hover:rotate-0 transition-all relative overflow-hidden group">
-            <span class="pointer-events-none select-none absolute -right-2 -bottom-4 font-mono font-black text-7xl text-white/[0.04] group-hover:text-amber-400/15 transition-colors">01</span>
-            <div class="flex items-center justify-between gap-2 mb-1.5">
-              <span class="font-serif font-bold text-base text-white">第一因：就业与岗位稳定性</span>
-              <span class="font-mono text-[11px] px-2 py-0.5 rounded bg-amber-500/20 text-amber-300 font-bold shrink-0">76.4% 首要前提</span>
-            </div>
-            <p class="text-xs text-gray-300 leading-relaxed">
-              2024年16–24岁青年调查失业率峰值达 <strong class="text-amber-300 font-mono">18.8%</strong>，全国灵活就业达 <strong class="text-white font-mono">2亿人</strong>；<strong class="text-amber-300 font-mono">69.9%</strong> 应届毕业生倾向进入国企/体制内求稳，“先稳岗立业、再谈婚论嫁”成为青年共识。
-            </p>
-          </div>
-
-          <!-- Factor 02: Higher Education Expansion -->
-          <div data-driver-idx="1" data-target-view="education" class="driver-card cursor-pointer glass-card rounded-2xl p-5 border-l-4 border-l-cyan-400 lg:translate-x-2 -rotate-[0.6deg] hover:rotate-0 transition-all relative overflow-hidden group">
-            <span class="pointer-events-none select-none absolute -right-2 -bottom-4 font-mono font-black text-7xl text-white/[0.04] group-hover:text-cyan-400/15 transition-colors">02</span>
-            <div class="flex items-center justify-between gap-2 mb-1.5">
-              <span class="font-serif font-bold text-base text-white">第二因：高等教育年限延长</span>
-              <span class="font-mono text-[11px] px-2 py-0.5 rounded bg-cyan-500/20 text-cyan-300 font-bold shrink-0">毛入学率 26.5%→60.2%</span>
-            </div>
-            <p class="text-xs text-gray-300 leading-relaxed">
-              2024年高校毕业生达 <strong class="text-cyan-300 font-mono">1179万人</strong>。七普实测：研究生平均初婚年龄（<strong class="text-white font-mono">26.97岁</strong>）比初中及以下（22.92岁）晚 <strong class="text-cyan-300 font-mono">4.05年</strong>，学历跃升拉长了社会化准备期。
-            </p>
-          </div>
-
-          <!-- Factor 03: 376 Million Floating Population & Atomization -->
-          <div data-driver-idx="2" data-target-view="unemployment" class="driver-card cursor-pointer glass-card rounded-2xl p-5 border-l-4 border-l-rose-500 lg:-ml-2 rotate-[0.5deg] hover:rotate-0 transition-all relative overflow-hidden group">
-            <span class="pointer-events-none select-none absolute -right-2 -bottom-4 font-mono font-black text-7xl text-white/[0.04] group-hover:text-rose-500/15 transition-colors">03</span>
-            <div class="flex items-center justify-between gap-2 mb-1.5">
-              <span class="font-serif font-bold text-base text-white">第三因：3.76亿流动人口与都市原子化</span>
-              <span class="font-mono text-[11px] px-2 py-0.5 rounded bg-rose-500/20 text-rose-300 font-bold shrink-0">十年激增 +69.73%</span>
-            </div>
-            <p class="text-xs text-gray-300 leading-relaxed">
-              七普实测我国流动人口达 <strong class="text-rose-300 font-mono">3.76亿人</strong>（跨省1.25亿）。大都市异乡青年脱离熟人社会支持网，高通勤与独居生活显著推高了婚恋搜寻与匹配摩擦成本。
-            </p>
-          </div>
-
-          <!-- Factor 04: 0-3 Childcare Deficit -->
-          <div data-driver-idx="3" data-target-view="prerequisite" class="driver-card cursor-pointer glass-card rounded-2xl p-5 border-l-4 border-l-violet-400 lg:translate-x-2 -rotate-[0.5deg] hover:rotate-0 transition-all relative overflow-hidden group">
-            <span class="pointer-events-none select-none absolute -right-2 -bottom-4 font-mono font-black text-7xl text-white/[0.04] group-hover:text-sky-400/15 transition-colors">04</span>
-            <div class="flex items-center justify-between gap-2 mb-1.5">
-              <span class="font-serif font-bold text-base text-white">第四因：0–3岁普惠托育与照料断层</span>
-              <span class="font-mono text-[11px] px-2 py-0.5 rounded bg-sky-500/20 text-sky-300 font-bold shrink-0">实际入托率仅 7.86%</span>
-            </div>
-            <p class="text-xs text-gray-300 leading-relaxed">
-              国务院2024托育工作报告披露：我国3岁以下婴幼儿入托率仅 <strong class="text-sky-300 font-mono">7.86%</strong>（远低于OECD均值36%），<strong class="text-white font-mono">56.3%</strong> 家庭面临普惠托位紧缺，加剧双职工育儿后顾之忧。
-            </p>
-          </div>
-
-          <!-- Factor 05: Bride Price & Wedding Sunk Cost -->
-          <div data-driver-idx="4" data-target-view="prerequisite" class="driver-card cursor-pointer glass-card rounded-2xl p-5 border-l-4 border-l-emerald-400 lg:-ml-2 rotate-[0.6deg] hover:rotate-0 transition-all relative overflow-hidden group">
-            <span class="pointer-events-none select-none absolute -right-2 -bottom-4 font-mono font-black text-7xl text-white/[0.04] group-hover:text-amber-400/15 transition-colors">05</span>
-            <div class="flex items-center justify-between gap-2 mb-1.5">
-              <span class="font-serif font-bold text-base text-white">第五因：婚嫁礼俗与一次性启动门槛</span>
-              <span class="font-mono text-[11px] px-2 py-0.5 rounded bg-amber-500/20 text-amber-300 font-bold shrink-0">彩礼约合 3–6年 收入</span>
-            </div>
-            <p class="text-xs text-gray-300 leading-relaxed">
-              在县域及部分省份，10万—28万元彩礼与婚宴刚性支出叠加上车的首付要求，构成高昂的“一次性现金流门槛”，迫使低储蓄青年拉长婚前积累期。
-            </p>
-          </div>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- =========================================================================
-       SECTION 4.8 (NEW CHAPTER 06): 时代镜像与山海折叠——当下中国婚育的时代特征、地域特征与话题总结
-  ========================================================================== -->
-  <section id="section-synthesis" class="relative py-28 sm:py-36 px-6 border-t border-white/[0.06] overflow-hidden">
-    <div data-parallax="-80" class="hollow-watermark font-serif font-black text-[15vw] leading-none absolute top-10 right-0 select-none">
-      ERA × REGION
-    </div>
-    <div class="pointer-events-none absolute bottom-1/4 left-1/3 w-[560px] h-[560px] rounded-full bg-rose-500/10 blur-[170px]"></div>
-
-    <div class="max-w-7xl mx-auto relative z-10">
-      <!-- Section Header -->
-      <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-end mb-14">
-        <div class="lg:col-span-8 reveal-up">
-          <div class="inline-flex items-center gap-2 text-xs font-mono uppercase tracking-widest text-rose-400 mb-3">
-            <i data-lucide="Sparkles" class="w-3.5 h-3.5"></i>
-            <span>CHAPTER 06 / GRAND SYNTHESIS: ERA &amp; REGIONAL CHARACTERISTICS</span>
-          </div>
-          <h2 class="font-serif text-3xl sm:text-5xl font-bold text-white leading-tight">
-            中国当代婚育变迁的<br />
-            <span class="text-rose-400">“四大时代特征”与“四大地域格局”</span>
-          </h2>
-        </div>
-        <div class="lg:col-span-4 reveal-up">
-          <p class="font-hand text-2xl text-amber-300 leading-snug">
-            “读懂一条初婚年龄曲线，就是读懂当代中国青年在时间轴与地理版图上的生存突围。”
-          </p>
-        </div>
-      </div>
-
-      <!-- =========================================================================
-           CHAPTER 06 INTERACTIVE CONSOLE: DUAL DIMENSIONS + PANORAMIC MATRIX
-           解决文字过长问题，打造可点选、可对比、高可视化的宏观双维深度交互展台
-      ========================================================================== -->
-      <div class="reveal-up mb-12">
-        <!-- Mode Switcher Nav Pills -->
-        <div class="flex flex-wrap items-center justify-between gap-4 p-2 rounded-2xl bg-white/[0.04] border border-white/10 mb-8 backdrop-blur-md">
-          <div class="flex flex-wrap items-center gap-2" id="synthesis-tab-buttons">
-            <button id="synth-tab-btn-era" data-tab="era" class="synth-nav-btn active px-5 py-2.5 rounded-xl text-xs sm:text-sm font-serif font-bold transition-all flex items-center gap-2 bg-gradient-to-r from-rose-600 to-rose-500 text-white shadow-lg shadow-rose-900/40">
-              <span class="text-base">⌛</span> 维度一：四大时代特征解码 (Temporal Shift)
-            </button>
-            <button id="synth-tab-btn-region" data-tab="region" class="synth-nav-btn px-5 py-2.5 rounded-xl text-xs sm:text-sm font-serif font-bold transition-all flex items-center gap-2 text-gray-300 hover:text-white hover:bg-white/5 border border-transparent">
-              <span class="text-base">🗺️</span> 维度二：四大地域格局折叠 (Spatial Folding)
-            </button>
-            <button id="synth-tab-btn-matrix" data-tab="matrix" class="synth-nav-btn px-5 py-2.5 rounded-xl text-xs sm:text-sm font-serif font-bold transition-all flex items-center gap-2 text-gray-300 hover:text-white hover:bg-white/5 border border-transparent">
-              <span class="text-base">📊</span> 维度三：全景速查对照矩阵 (Comparative Matrix)
-            </button>
-          </div>
-          <div class="hidden md:flex items-center gap-2 text-[11px] font-mono text-gray-400 pr-3">
-            <span class="w-2 h-2 rounded-full bg-rose-400 animate-ping"></span>
-            <span>交互式宏观数据透镜 · 点选探索详情</span>
-          </div>
-        </div>
-
-        <!-- TAB PANEL 1: ERA CHARACTERISTICS (时代四大特征交互展台) -->
-        <div id="synth-panel-era" class="synth-tab-panel grid grid-cols-1 lg:grid-cols-12 gap-8 items-stretch transition-all duration-500">
-          <!-- Left 5 Cols: Interactive Era Selector Cards -->
-          <div class="lg:col-span-5 flex flex-col justify-between gap-3.5">
-            <div data-era-idx="0" class="synth-era-card active cursor-pointer p-4 rounded-2xl border-l-4 border-l-amber-400 bg-white/[0.06] border border-white/10 hover:border-amber-400/50 transition-all relative overflow-hidden group">
-              <div class="flex items-center justify-between mb-1">
-                <span class="font-serif font-bold text-sm sm:text-base text-amber-300">01 · 确定性契约</span>
-                <span class="font-mono text-xs px-2 py-0.5 rounded bg-amber-500/20 text-amber-300 font-bold">76.4% 稳定首要</span>
-              </div>
-              <p class="text-xs text-gray-300 line-clamp-2">从“生存本能”转向“确定性契约”：面对青年失业率波动，工作与收入预期成为成家第一前置条件。</p>
-            </div>
-
-            <div data-era-idx="1" class="synth-era-card cursor-pointer p-4 rounded-2xl border-l-4 border-l-cyan-400 bg-white/[0.03] border border-white/10 hover:border-cyan-400/50 transition-all relative overflow-hidden group opacity-80 hover:opacity-100">
-              <div class="flex items-center justify-between mb-1">
-                <span class="font-serif font-bold text-sm sm:text-base text-cyan-300">02 · 晚婚新纪元</span>
-                <span class="font-mono text-xs px-2 py-0.5 rounded bg-cyan-500/20 text-cyan-300 font-bold">全国均值 +3.78岁</span>
-              </div>
-              <p class="text-xs text-gray-300 line-clamp-2">从“24岁早婚普婚”迈入“30岁晚婚新纪元”：高等教育年限扩张与生命周期整体大幅后移。</p>
-            </div>
-
-            <div data-era-idx="2" class="synth-era-card cursor-pointer p-4 rounded-2xl border-l-4 border-l-rose-500 bg-white/[0.03] border border-white/10 hover:border-rose-400/50 transition-all relative overflow-hidden group opacity-80 hover:opacity-100">
-              <div class="flex items-center justify-between mb-1">
-                <span class="font-serif font-bold text-sm sm:text-base text-rose-300">03 · 防御性风控</span>
-                <span class="font-mono text-xs px-2 py-0.5 rounded bg-rose-500/20 text-rose-300 font-bold">34.8x PIR · 101万育儿</span>
-              </div>
-              <p class="text-xs text-gray-300 line-clamp-2">从“感性结合”转向“防御性风控精算”：高安居成本与百万直接育儿重担触发避险棘轮。</p>
-            </div>
-
-            <div data-era-idx="3" class="synth-era-card cursor-pointer p-4 rounded-2xl border-l-4 border-l-sky-400 bg-white/[0.03] border border-white/10 hover:border-sky-400/50 transition-all relative overflow-hidden group opacity-80 hover:opacity-100">
-              <div class="flex items-center justify-between mb-1">
-                <span class="font-serif font-bold text-sm sm:text-base text-sky-300">04 · 性别与时间博弈</span>
-                <span class="font-mono text-xs px-2 py-0.5 rounded bg-sky-500/20 text-sky-300 font-bold">49h工时 · 4.48x惩罚</span>
-              </div>
-              <p class="text-xs text-gray-300 line-clamp-2">从“家庭内部消化”转向“性别与时间博弈”：超时加班与母职晋升代价逼退婚育窗口。</p>
-            </div>
-          </div>
-
-          <!-- Right 7 Cols: Dynamic Inspector Stage -->
-          <div class="lg:col-span-7 glass-card rounded-3xl p-6 sm:p-8 border border-white/10 relative overflow-hidden flex flex-col justify-between bg-gradient-to-br from-white/[0.04] to-black/60 shadow-2xl">
-            <div>
-              <div class="flex items-center justify-between pb-3 mb-4 border-b border-white/10">
-                <div class="inline-flex items-center gap-2">
-                  <span id="era-inspect-code" class="px-2.5 py-0.5 rounded font-mono text-xs font-bold bg-amber-500/20 text-amber-300 border border-amber-400/30">01 / ERA</span>
-                  <span id="era-inspect-highlight" class="font-mono text-xs text-gray-300">76.4% 青年视稳定为第一锚点</span>
-                </div>
-                <span class="text-[11px] font-mono text-gray-500">// 时代纵深实测解码</span>
-              </div>
-
-              <h4 id="era-inspect-title" class="font-serif text-2xl sm:text-3xl font-black text-white mb-4 leading-tight">
-                从“生存本能”转向“确定性契约”
-              </h4>
-
-              <!-- Visual Dual Metric Cards -->
-              <div class="grid grid-cols-2 gap-4 mb-5">
-                <div class="p-3.5 rounded-xl bg-white/[0.04] border border-white/10">
-                  <span id="era-stat-l-label" class="text-[11px] font-mono text-gray-400 block mb-0.5">求稳首选体制/国企</span>
-                  <span id="era-stat-l-val" class="font-mono text-xl sm:text-2xl font-bold text-amber-300">69.9%</span>
-                </div>
-                <div class="p-3.5 rounded-xl bg-white/[0.04] border border-white/10">
-                  <span id="era-stat-r-label" class="text-[11px] font-mono text-gray-400 block mb-0.5">16-24岁青年失业率峰值</span>
-                  <span id="era-stat-r-val" class="font-mono text-xl sm:text-2xl font-bold text-rose-400">18.8%</span>
-                </div>
-              </div>
-
-              <!-- Then vs Now Comparison Box (时代逻辑对照卡) -->
-              <div class="p-4 rounded-2xl bg-black/40 border border-white/10 space-y-3 mb-4">
-                <div class="flex items-start gap-3">
-                  <span class="px-2 py-0.5 rounded bg-gray-700/60 text-gray-300 font-mono text-[11px] shrink-0 mt-0.5">2010 过去逻辑</span>
-                  <p id="era-inspect-past" class="text-xs text-gray-300 leading-relaxed">
-                    24岁顺理成章成家，以“双职工+家庭纽带”共同抵御初期生活不确定性，家庭被视为最小风险共担单位。
-                  </p>
-                </div>
-                <div class="w-full h-[1px] bg-white/5"></div>
-                <div class="flex items-start gap-3">
-                  <span class="px-2 py-0.5 rounded bg-rose-500/20 text-rose-300 font-mono text-[11px] shrink-0 mt-0.5">2025 当代逻辑</span>
-                  <p id="era-inspect-now" class="text-xs text-white font-medium leading-relaxed">
-                    灵活就业达2亿人，面对职业生涯的高波动性，没有稳固岗位现金流前，绝不盲目进入长周期、高负债的家庭契约。
-                  </p>
-                </div>
-              </div>
-
-              <!-- Narrative Analysis -->
-              <p id="era-inspect-analysis" class="text-xs sm:text-sm text-gray-300 leading-relaxed">
-                房价与租金只是成家成本的“分子”，而岗位稳定性与可持续收入预期才是“分母”。当年轻人对未来缺乏远期确定性时，推迟甚至拒绝成家就成为抵御个体财务断崖的最理性风控选择。
-              </p>
-            </div>
-
-            <div class="pt-4 mt-4 border-t border-white/10 flex items-center justify-between text-[11px] font-mono text-gray-500">
-              <span>信源：国家统计局 / 智联招聘调研 / 人大人口研究中心</span>
-              <span class="text-amber-400">点击其他时代卡继续查看 ➔</span>
-            </div>
-          </div>
-        </div>
-
-        <!-- TAB PANEL 2: REGIONAL CHARACTERISTICS (四大地域格局交互展台) -->
-        <div id="synth-panel-region" class="synth-tab-panel hidden grid grid-cols-1 lg:grid-cols-12 gap-8 items-stretch transition-all duration-500">
-          <!-- Left 5 Cols: Interactive Regional Selector Cards -->
-          <div class="lg:col-span-5 flex flex-col justify-between gap-3.5">
-            <div data-reg-idx="0" class="synth-reg-card active cursor-pointer p-4 rounded-2xl border-l-4 border-l-rose-500 bg-white/[0.06] border border-white/10 hover:border-rose-400/50 transition-all relative overflow-hidden group">
-              <div class="flex items-center justify-between mb-1">
-                <span class="font-serif font-bold text-sm sm:text-base text-rose-300">01 · 东北与京沪双峰极</span>
-                <span class="font-mono text-xs px-2 py-0.5 rounded bg-rose-500/20 text-rose-300 font-bold">黑 31.48岁 / 沪 30.10岁</span>
-              </div>
-              <p class="text-xs text-gray-300 line-clamp-2">先发工业化老龄化与超大城市极端生活成本殊途同归，构筑全国初婚推迟双巅峰。</p>
-            </div>
-
-            <div data-reg-idx="1" class="synth-reg-card cursor-pointer p-4 rounded-2xl border-l-4 border-l-sky-400 bg-white/[0.03] border border-white/10 hover:border-sky-400/50 transition-all relative overflow-hidden group opacity-80 hover:opacity-100">
-              <div class="flex items-center justify-between mb-1">
-                <span class="font-serif font-bold text-sm sm:text-base text-sky-300">02 · 珠三角与长三角虹吸极</span>
-                <span class="font-mono text-xs px-2 py-0.5 rounded bg-sky-500/20 text-sky-300 font-bold">粤 102.38万人 (全国第1)</span>
-              </div>
-              <p class="text-xs text-gray-300 line-clamp-2">青年人口大涌入撑起全国最大登记盘，但一线极高安居门槛导致个体婚前筹备周期极长。</p>
-            </div>
-
-            <div data-reg-idx="2" class="synth-reg-card cursor-pointer p-4 rounded-2xl border-l-4 border-l-amber-400 bg-white/[0.03] border border-white/10 hover:border-amber-400/50 transition-all relative overflow-hidden group opacity-80 hover:opacity-100">
-              <div class="flex items-center justify-between mb-1">
-                <span class="font-serif font-bold text-sm sm:text-base text-amber-300">03 · 中原人口基本盘挤压极</span>
-                <span class="font-mono text-xs px-2 py-0.5 rounded bg-amber-500/20 text-amber-300 font-bold">豫 47.13万对 · 礼俗叠加</span>
-              </div>
-              <p class="text-xs text-gray-300 line-clamp-2">河南、山东大体量登记背后，县城婚房刚需与高额传统彩礼形成沉重的一次性现金流门槛。</p>
-            </div>
-
-            <div data-reg-idx="3" class="synth-reg-card cursor-pointer p-4 rounded-2xl border-l-4 border-l-cyan-400 bg-white/[0.03] border border-white/10 hover:border-cyan-400/50 transition-all relative overflow-hidden group opacity-80 hover:opacity-100">
-              <div class="flex items-center justify-between mb-1">
-                <span class="font-serif font-bold text-sm sm:text-base text-cyan-300">04 · 西南高原缓冲绿洲</span>
-                <span class="font-mono text-xs px-2 py-0.5 rounded bg-cyan-500/20 text-cyan-300 font-bold">藏 14.92‰ · 长沙 6.5x PIR</span>
-              </div>
-              <p class="text-xs text-gray-300 line-clamp-2">多元宽松婚育文化与省会低房价双重托底，成为超大城市晚婚潮下罕见的早婚高率绿洲。</p>
-            </div>
-          </div>
-
-          <!-- Right 7 Cols: Regional Interactive Inspector -->
-          <div class="lg:col-span-7 glass-card rounded-3xl p-6 sm:p-8 border border-white/10 relative overflow-hidden flex flex-col justify-between bg-gradient-to-br from-white/[0.04] to-black/60 shadow-2xl">
-            <div>
-              <div class="flex items-center justify-between pb-3 mb-4 border-b border-white/10">
-                <div class="inline-flex items-center gap-2">
-                  <span id="reg-inspect-code" class="px-2.5 py-0.5 rounded font-mono text-xs font-bold bg-rose-500/20 text-rose-300 border border-rose-400/30">01 / REGION</span>
-                  <span id="reg-inspect-highlight" class="font-mono text-xs text-gray-300">黑 31.48岁 (全国最晚) · 沪 30.10岁</span>
-                </div>
-                <span class="text-[11px] font-mono text-gray-500">// 31省市空间地理折叠</span>
-              </div>
-
-              <h4 id="reg-inspect-title" class="font-serif text-2xl sm:text-3xl font-black text-white mb-4 leading-tight">
-                东北与京沪：“一北一东”双峰晚婚极
-              </h4>
-
-              <!-- Representative City Interactive Badges -->
-              <div class="mb-5">
-                <span class="text-[11px] font-mono text-gray-400 uppercase tracking-widest block mb-2">// 代表城市与样本实测数据</span>
-                <div id="reg-inspect-cities" class="flex flex-wrap gap-2">
-                  <!-- Injected via JS -->
-                </div>
-              </div>
-
-              <!-- Dual Regional Metric Cards -->
-              <div class="grid grid-cols-2 gap-4 mb-5">
-                <div class="p-3.5 rounded-xl bg-white/[0.04] border border-white/10">
-                  <span id="reg-stat-l-label" class="text-[11px] font-mono text-gray-400 block mb-0.5">核心省份城镇化率</span>
-                  <span id="reg-stat-l-val" class="font-mono text-xl sm:text-2xl font-bold text-rose-300">66.2%</span>
-                </div>
-                <div class="p-3.5 rounded-xl bg-white/[0.04] border border-white/10">
-                  <span id="reg-stat-r-label" class="text-[11px] font-mono text-gray-400 block mb-0.5">都市房价收入比</span>
-                  <span id="reg-stat-r-val" class="font-mono text-xl sm:text-2xl font-bold text-amber-300">26.5x</span>
-                </div>
-              </div>
-
-              <!-- Deep Regional Qualitative Analysis -->
-              <div class="p-4 rounded-2xl bg-black/40 border border-white/10 mb-4">
-                <div class="text-[11px] font-mono text-rose-300 uppercase mb-1.5">// 空间分化深层机制解析</div>
-                <p id="reg-inspect-analysis" class="text-xs sm:text-sm text-gray-200 leading-relaxed">
-                  全国最晚婚并非仅在超大城市：东北因先发工业化、高城镇化、独生子女率高及青年人口外流，形成了高初婚年龄与低结婚率；而京沪则代表着极端生活成本、高职场节奏与独立个体文化塑造的都市晚婚极值。
-                </p>
-              </div>
-            </div>
-
-            <div class="pt-4 mt-4 border-t border-white/10 flex items-center justify-between text-[11px] font-mono text-gray-500">
-              <span>数据信源：国家统计局《中国统计年鉴2025》 / 民政部实测</span>
-              <span class="text-rose-400">点击其他地域卡继续探索 ➔</span>
-            </div>
-          </div>
-        </div>
-
-        <!-- TAB PANEL 3: COMPARATIVE MATRIX (全景对照矩阵) -->
-        <div id="synth-panel-matrix" class="synth-tab-panel hidden glass-card rounded-3xl p-6 sm:p-8 border border-white/10 transition-all duration-500">
-          <div class="flex flex-wrap items-center justify-between pb-4 mb-6 border-b border-white/10">
-            <div>
-              <span class="text-xs font-mono text-amber-400 uppercase tracking-widest block">// REGIONAL CROSS-COMPARISON</span>
-              <h4 class="font-serif text-2xl font-black text-white mt-0.5">中国四大婚育地域格局宏观对照矩阵</h4>
-            </div>
-            <span class="text-xs font-mono text-gray-400">横向滑动查看全部指标 ➔</span>
-          </div>
-
-          <div class="overflow-x-auto">
-            <table class="w-full text-left border-collapse text-xs">
-              <thead>
-                <tr class="border-b border-white/10 text-gray-400 font-mono uppercase text-[11px]">
-                  <th class="py-3 px-4">地域圈层</th>
-                  <th class="py-3 px-4">核心代表省市</th>
-                  <th class="py-3 px-4">女性初婚均值</th>
-                  <th class="py-3 px-4">登记规模 / 结婚率</th>
-                  <th class="py-3 px-4">主要驱动机制</th>
-                  <th class="py-3 px-4">青年婚育应对策略</th>
-                </tr>
-              </thead>
-              <tbody class="divide-y divide-white/5 font-sans">
-                <tr class="hover:bg-white/[0.04] transition-colors">
-                  <td class="py-4 px-4 font-serif font-bold text-rose-300">01 · 东北与京沪双峰极</td>
-                  <td class="py-4 px-4 font-mono text-gray-200">黑龙江、辽宁、上海、北京</td>
-                  <td class="py-4 px-4 font-mono font-bold text-rose-400">30.10–31.48 岁 (极高)</td>
-                  <td class="py-4 px-4 font-mono text-gray-300">上海 7.55万对 / 黑 12.39万对</td>
-                  <td class="py-4 px-4 text-gray-300">先发老龄化 + 青年外流 + 极端房价 (26.5x)</td>
-                  <td class="py-4 px-4 text-gray-200">深度延迟成家、单身生活方式普及</td>
-                </tr>
-                <tr class="hover:bg-white/[0.04] transition-colors">
-                  <td class="py-4 px-4 font-serif font-bold text-sky-300">02 · 珠三角与长三角虹吸极</td>
-                  <td class="py-4 px-4 font-mono text-gray-200">广东、浙江、江苏</td>
-                  <td class="py-4 px-4 font-mono font-bold text-sky-400">28.50–29.20 岁 (推迟)</td>
-                  <td class="py-4 px-4 font-mono text-gray-300">广东 51.19万对 (全国第1)</td>
-                  <td class="py-4 px-4 text-gray-300">跨省年轻人口大量涌入，但购房租金门槛极高</td>
-                  <td class="py-4 px-4 text-gray-200">打拼延长婚前储蓄期、租房试婚</td>
-                </tr>
-                <tr class="hover:bg-white/[0.04] transition-colors">
-                  <td class="py-4 px-4 font-serif font-bold text-amber-300">03 · 中原与华北县域挤压极</td>
-                  <td class="py-4 px-4 font-mono text-gray-200">河南、山东、河北、安徽</td>
-                  <td class="py-4 px-4 font-mono font-bold text-amber-400">28.80–29.30 岁 (加速追赶)</td>
-                  <td class="py-4 px-4 font-mono text-gray-300">河南 47.13万对 / 山东 35.30万对</td>
-                  <td class="py-4 px-4 text-gray-300">人口基盘大，但县城买房刚需 + 10-25万彩礼</td>
-                  <td class="py-4 px-4 text-gray-200">全家集资凑启动资金、男性被动推迟</td>
-                </tr>
-                <tr class="hover:bg-white/[0.04] transition-colors">
-                  <td class="py-4 px-4 font-serif font-bold text-amber-300">04 · 西南高原与稳房价绿洲</td>
-                  <td class="py-4 px-4 font-mono text-gray-200">西藏、贵州、青海、湖南长沙</td>
-                  <td class="py-4 px-4 font-mono font-bold text-sky-300">26.50–27.50 岁 (相对早婚)</td>
-                  <td class="py-4 px-4 font-mono text-gray-300">西藏 14.92‰ / 贵州 13.71‰ (率全国最高)</td>
-                  <td class="py-4 px-4 text-gray-300">多元民族婚育文化 + 长沙低房价 (6.5x PIR)</td>
-                  <td class="py-4 px-4 text-gray-200">生活压力相对缓和，顺理成章较早成家</td>
-                </tr>
-              </tbody>
-            </table>
-          </div>
-        </div>
-      </div>
-
-      <!-- Full-Width Topic Conclusion Banner (作为整个新闻话题的总结) -->
-      <div class="reveal-up glass-card rounded-3xl p-8 sm:p-12 border border-rose-500/40 bg-gradient-to-br from-rose-500/15 via-charcoal to-obsidian relative overflow-hidden">
-        <div class="pointer-events-none select-none absolute -right-6 -bottom-10 font-serif font-black text-[130px] text-white/[0.03]">总结</div>
-
-        <div class="flex flex-wrap items-center justify-between gap-4 pb-6 mb-6 border-b border-white/10">
-          <div class="inline-flex items-center gap-2.5">
-            <span class="px-3 py-1 rounded-full bg-rose-500 text-white font-mono text-xs font-bold tracking-widest uppercase">
-              TOPIC CONCLUSION · 新闻话题总结
-            </span>
-            <span class="text-xs font-mono text-amber-300">
-              // 从“催婚焦虑”走向“制度减负与确定性重建”
-            </span>
-          </div>
-          <span class="font-mono text-xs text-gray-400">PULITZER DATA JOURNALISM SYNTHESIS</span>
-        </div>
-
-        <h3 class="font-serif text-2xl sm:text-4xl font-bold text-white leading-snug mb-6">
-          初婚年龄十年陡升的本质，不是青年对亲密关系的背离，而是<span class="text-amber-300">“就业预期波动、安居养育高成本、性别照料失衡”</span>三重结构性压力在青年生命周期上的投射。
-        </h3>
-
-        <p class="text-sm sm:text-base text-gray-200 leading-relaxed mb-8 max-w-5xl">
-          纵观2010至2025年的中国婚育图景，在<strong>时间维度</strong>上，高等教育扩张与职场求稳周期重塑了青年的成年步调，“先立业稳岗（76.4%）、后成家育儿”取代了传统的早婚惯性；在<strong>空间维度</strong>上，东北的先发老龄化（黑龙江31.48岁）、京沪深的高成本挤压（上海30.1岁、深圳房价收入比34.8倍）与西南的高结婚率（西藏14.92‰、贵州13.71‰）折叠出冷热分明的中国婚育地理。要真正回应年轻人的“恐婚晚婚”，公共政策必须穿透表象，在三个核心支点上重建年轻人的生活确定性：
-        </p>
-
-        <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
-          <div class="p-5 rounded-2xl bg-black/40 border border-amber-400/30">
-            <div class="font-mono text-xs text-amber-400 uppercase mb-1">PILLAR 01 · 筑牢分母</div>
-            <div class="font-serif font-bold text-lg text-white mb-2">稳就业与改善青年收入预期</div>
-            <p class="text-xs text-gray-300 leading-relaxed">
-              拓宽高校毕业生高质量就业渠道，健全2亿灵活就业群体的社保与劳动权益保障，落实44小时法定工时制度，给青年敢于缔结长期家庭契约的“收入安全感”。
-            </p>
-          </div>
-
-          <div class="p-5 rounded-2xl bg-black/40 border border-cyan-400/30">
-            <div class="font-mono text-xs text-cyan-400 uppercase mb-1">PILLAR 02 · 削减分子</div>
-            <div class="font-serif font-bold text-lg text-white mb-2">青年保障性安居与育儿补贴</div>
-            <p class="text-xs text-gray-300 leading-relaxed">
-              借鉴“长沙稳房价”经验，扩大一二线城市新市民保障性租赁住房供给、实现租购同权，并通过阶梯式现金育儿补贴与个税抵扣，对冲百万级养育账单。
-            </p>
-          </div>
-
-          <div class="p-5 rounded-2xl bg-black/40 border border-rose-400/30">
-            <div class="font-mono text-xs text-rose-400 uppercase mb-1">PILLAR 03 · 抚平鸿沟</div>
-            <div class="font-serif font-bold text-lg text-white mb-2">普惠托育与男女共担育儿假</div>
-            <p class="text-xs text-gray-300 leading-relaxed">
-              大力补齐0–3岁普惠托育短板（突破当前7.86%入托率瓶颈），推行男女强制共担的带薪育儿假与企业雇佣补贴，从制度根源上消除女性4.48倍的“母职晋升惩罚”。
-            </p>
-          </div>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- =========================================================================
        SECTION 5: 权威数据信源与口径说明 + 杂志级终章结语
   ========================================================================== -->
   <section id="section-references" class="relative py-28 px-6 border-t border-white/[0.06] overflow-hidden">
     <div class="max-w-6xl mx-auto relative z-10">
       <div class="reveal-up mb-20">
-        <div class="inline-flex items-center gap-2 text-xs font-mono uppercase tracking-widest text-sky-400 mb-3">
+        <div class="inline-flex items-center gap-2 text-xs font-mono uppercase tracking-widest text-emerald-400 mb-3">
           <i data-lucide="Database" class="w-3.5 h-3.5"></i>
           <span>METHODOLOGY &amp; AUTHORITATIVE REFERENCES</span>
         </div>
@@ -2256,13 +1772,13 @@
                 </tr>
                 <tr>
                   <td class="py-3.5 px-5 font-medium text-white">0–17岁直接养育成本</td>
-                  <td class="py-3.5 px-5 font-mono text-sky-300">上海 1,010,130元 · 北京 936,375元<br/>浙江 854,942元 · 全国均值 538,312元</td>
+                  <td class="py-3.5 px-5 font-mono text-violet-300">上海 1,010,130元 · 北京 936,375元<br/>浙江 854,942元 · 全国均值 538,312元</td>
                   <td class="py-3.5 px-5">育娲人口研究智库《中国生育成本报告2024版》（梁建章、黄文政、何亚福等著）</td>
                   <td class="py-3.5 px-5">基于国家统计局《中国统计年鉴2023》分省居民人均消费支出及住户调查数据核算。</td>
                 </tr>
                 <tr>
                   <td class="py-3.5 px-5 font-medium text-white">房价收入比 &amp; 租金占比</td>
-                  <td class="py-3.5 px-5 font-mono text-amber-300">房价收入比：深圳34.8x / 长沙6.5x<br/>租金收入比：深圳26.95% / 上海25.28%</td>
+                  <td class="py-3.5 px-5 font-mono text-emerald-300">房价收入比：深圳34.8x / 长沙6.5x<br/>租金收入比：深圳26.95% / 上海25.28%</td>
                   <td class="py-3.5 px-5">诸葛数据研究中心《2024上半年重点50城租金收入比报告》、麟评居住大数据/易居研究院</td>
                   <td class="py-3.5 px-5">百城房价收入比均值2024年为10.3倍；重点50城平均租金占人均可支配收入比为12.75%。</td>
                 </tr>
@@ -2271,18 +1787,6 @@
                   <td class="py-3.5 px-5 font-mono text-cyan-300">2023–2024周均工时 49.0小时<br/>婚育致被动失晋升：女13.0% vs 男2.9%</td>
                   <td class="py-3.5 px-5">国家统计局月度/年度劳动力调查数据；智联招聘《2024中国女性职场现状调查报告》</td>
                   <td class="py-3.5 px-5">企业就业人员调查周实际平均工时；智联招聘覆盖全国职场白领性别对比抽样调查。</td>
-                </tr>
-                <tr>
-                  <td class="py-3.5 px-5 font-medium text-white">青年就业稳定性与失业率</td>
-                  <td class="py-3.5 px-5 font-mono text-amber-300">2024年16–24岁失业率 13.2%–18.8%<br/>岗位稳定居首 76.4% · 求稳倾向 69.9%</td>
-                  <td class="py-3.5 px-5">国家统计局2024年分年龄组城镇调查失业率月度公报；智联招聘《2024大学生就业力调研报告》；中国人民大学人口与发展研究中心</td>
-                  <td class="py-3.5 px-5">16–24岁及25–29岁调查失业率均为国家统计局不含在校生实测口径；应届生求稳比例为国企(47.7%)+政府事业(22.2%)合计。</td>
-                </tr>
-                <tr>
-                  <td class="py-3.5 px-5 font-medium text-white">高等教育、流动人口与托育</td>
-                  <td class="py-3.5 px-5 font-mono text-rose-300">研究生初婚 26.97岁 · 高教毛入学率 60.2%<br/>流动人口 3.76亿 · 0–3岁入托率 7.86%</td>
-                  <td class="py-3.5 px-5">《中国人口普查年鉴-2020》分受教育程度初婚表；教育部统计公报；国务院《关于推进托育服务工作情况的报告》(2024)</td>
-                  <td class="py-3.5 px-5">七普分学历初婚年龄实测对比；全国人大常委会2024审议托育报告披露3岁以下婴幼儿入托率与托位缺口。</td>
                 </tr>
               </tbody>
             </table>
@@ -2338,13 +1842,11 @@
     let chinaMapChartInstance = null;
     let bubbleChartInstance = null;
     let workplaceChartInstance = null;
-    let deepDriversChartInstance = null;
 
     let trendChartRendered = false;
     let chinaMapChartRendered = false;
     let bubbleChartRendered = false;
     let workplaceChartRendered = false;
-    let deepDriversChartRendered = false;
     let currentSelectedProvince = '广东';
 
     /* -------------------------------------------------------------------------
@@ -3024,6 +2526,40 @@
     /* -------------------------------------------------------------------------
        3. SECTION 3: BUBBLE SCATTER CHART (2024 AUTHORITATIVE COST MATRIX)
     ------------------------------------------------------------------------- */
+    let currentRegMode = 'city12';
+
+    function computeOLSWithCI(xs, ys, tCrit, xMin, xMax, steps = 28) {
+      const n = xs.length;
+      const meanX = xs.reduce((a, b) => a + b, 0) / n;
+      const meanY = ys.reduce((a, b) => a + b, 0) / n;
+      const num = xs.reduce((sum, x, i) => sum + (x - meanX) * (ys[i] - meanY), 0);
+      const dx = xs.reduce((sum, x) => sum + Math.pow(x - meanX, 2), 0);
+      const dy = ys.reduce((sum, y) => sum + Math.pow(y - meanY, 2), 0);
+      const slope = num / dx;
+      const intercept = meanY - slope * meanX;
+      const r = num / Math.sqrt(dx * dy);
+      const sse = xs.reduce((sum, x, i) => sum + Math.pow(ys[i] - (intercept + slope * x), 2), 0);
+      const sErr = Math.sqrt(sse / (n - 2));
+
+      const upperPts = [];
+      const lowerPts = [];
+      for (let k = 0; k <= steps; k++) {
+        const x = xMin + ((xMax - xMin) * k) / steps;
+        const yHat = intercept + slope * x;
+        const seMean = sErr * Math.sqrt(1 / n + Math.pow(x - meanX, 2) / dx);
+        upperPts.push([x, +(yHat + tCrit * seMean).toFixed(3)]);
+        lowerPts.push([x, +(yHat - tCrit * seMean).toFixed(3)]);
+      }
+      return {
+        slope,
+        intercept,
+        r,
+        r2: r * r,
+        line: [[xMin, +(intercept + slope * xMin).toFixed(3)], [xMax, +(intercept + slope * xMax).toFixed(3)]],
+        bandPolygon: [...upperPts, ...lowerPts.reverse()]
+      };
+    }
+
     function buildBubbleChartOption() {
       const cities = AUTHORITATIVE_DATA.cityCostMatrix;
 
@@ -3062,21 +2598,10 @@
         }
       }));
 
-      // Linear regression trend line (OLS: Y = 26.4061 + 0.1157 * X, r = 0.9450)
+      // OLS regression + 95% confidence band (N = 12, t_0.025,10 = 2.2281)
       const xs = scatterData.map((d) => d.value[0]);
       const ys = scatterData.map((d) => d.value[1]);
-      const n = xs.length;
-      const meanX = xs.reduce((a, b) => a + b, 0) / n;
-      const meanY = ys.reduce((a, b) => a + b, 0) / n;
-      const num = xs.reduce((sum, x, i) => sum + (x - meanX) * (ys[i] - meanY), 0);
-      const den = xs.reduce((sum, x) => sum + Math.pow(x - meanX, 2), 0);
-      const slope = num / den;
-      const intercept = meanY - slope * meanX;
-
-      const regressionLine = [
-        [5, +(intercept + slope * 5).toFixed(2)],
-        [37, +(intercept + slope * 37).toFixed(2)]
-      ];
+      const ols = computeOLSWithCI(xs, ys, 2.2281, 5, 37);
 
       return {
         backgroundColor: 'transparent',
@@ -3085,7 +2610,7 @@
           ...ECHARTS_TOOLTIP_STYLE,
           trigger: 'item',
           formatter: (params) => {
-            if (params.seriesType === 'line') return '';
+            if (params.seriesType === 'line' || params.seriesType === 'custom') return '';
             const [pir, age, childWan, rent, tier, childYuan, prov] = params.value;
             return `
               <div style="min-width:245px;">
@@ -3130,7 +2655,7 @@
           type: 'value',
           name: '初婚平均年龄 (岁 · 全国七普均值 28.67岁)',
           min: 26.5,
-          max: 30.8,
+          max: 31.2,
           nameTextStyle: { color: '#9ca3af', fontSize: 12, padding: [0, 0, 8, 28] },
           axisLine: { show: false },
           axisTick: { show: false },
@@ -3139,33 +2664,228 @@
         },
         series: [
           {
-            name: 'OLS线性回归拟合线 (r = 0.945)',
+            name: '95% 回归置信区间带',
+            type: 'custom',
+            silent: true,
+            z: 1,
+            renderItem: (params, api) => {
+              if (params.dataIndex !== 0) return null;
+              const points = ols.bandPolygon.map((pt) => api.coord(pt));
+              return {
+                type: 'polygon',
+                shape: { points },
+                style: {
+                  fill: 'rgba(244, 63, 94, 0.10)',
+                  stroke: 'rgba(244, 63, 94, 0.22)',
+                  lineWidth: 1,
+                  lineDash: [3, 3]
+                }
+              };
+            },
+            data: [0]
+          },
+          {
+            name: 'OLS线性回归拟合线 (N=12, r = 0.626, p = 0.029)',
             type: 'line',
-            data: regressionLine,
+            z: 2,
+            data: ols.line,
             symbol: 'none',
             silent: true,
-            lineStyle: { color: 'rgba(244, 63, 94, 0.5)', width: 2, type: 'dashed' }
+            lineStyle: { color: 'rgba(244, 63, 94, 0.72)', width: 2, type: 'dashed' }
           },
           {
             name: '城市婚育成本气泡',
             type: 'scatter',
+            z: 3,
             data: scatterData,
-            symbolSize: (val) => Math.max(30, Math.sqrt(val[2]) * 6.6),
+            symbolSize: (val) => Math.max(24, Math.sqrt(val[2]) * 5.6),
             label: {
               show: true,
               position: 'top',
-              distance: 8,
-              formatter: (p) => `${p.name} (${p.value[2]}万)`,
+              distance: 6,
+              formatter: (p) => p.name.replace(/\s*\(.*?\)/, ''),
               color: '#f3f4f6',
-              fontSize: 12,
+              fontSize: 11,
               fontWeight: 600
             },
-            animationDuration: 1600,
+            animationDuration: 1400,
             animationEasing: 'elasticOut',
-            animationDelay: (idx) => idx * 120
+            animationDelay: (idx) => idx * 80
           }
         ]
       };
+    }
+
+    function buildProvRobustnessOption() {
+      const provs = AUTHORITATIVE_DATA.provincialMapData;
+      const incomes = AUTHORITATIVE_DATA.provincialIncome2024;
+      const points = provs.map((p) => {
+        const incWan = +(incomes[p.name] / 10000).toFixed(3);
+        const rate = p.coupleRate;
+        const color = incWan >= 5.0 ? '#f43f5e' : (incWan >= 3.8 ? '#06b6d4' : '#34d399');
+        return {
+          name: p.short,
+          fullName: p.name,
+          value: [incWan, rate, p.couples, p.region, p.firstShare],
+          itemStyle: {
+            color: new echarts.graphic.RadialGradient(0.35, 0.35, 0.85, [
+              { offset: 0, color: '#ffffff' },
+              { offset: 0.3, color: color },
+              { offset: 1, color: 'rgba(10, 10, 14, 0.80)' }
+            ]),
+            borderColor: color,
+            borderWidth: 2,
+            shadowBlur: 18,
+            shadowColor: color
+          }
+        };
+      });
+
+      const xs = points.map((d) => d.value[0]);
+      const ys = points.map((d) => d.value[1]);
+      // N=31, df=29, t_0.025,29 = 2.0452
+      const ols = computeOLSWithCI(xs, ys, 2.0452, 2.5, 9.0);
+
+      return {
+        backgroundColor: 'transparent',
+        grid: { top: 48, left: 52, right: 44, bottom: 52, containLabel: true },
+        tooltip: {
+          ...ECHARTS_TOOLTIP_STYLE,
+          trigger: 'item',
+          formatter: (params) => {
+            if (params.seriesType === 'line' || params.seriesType === 'custom') return '';
+            const [inc, rate, couples, region, firstShare] = params.value;
+            return `
+              <div style="min-width:230px;">
+                <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:8px;padding-bottom:6px;border-bottom:1px solid rgba(255,255,255,0.1);">
+                  <span style="font-weight:700;font-size:15px;color:#fff;">${params.data.fullName}</span>
+                  <span style="font-size:11px;color:#67e8f9;">${region} · 2024统一口径</span>
+                </div>
+                <div style="display:flex;justify-content:space-between;margin:5px 0;">
+                  <span style="color:#9ca3af;">2024人均可支配收入：</span>
+                  <span style="font-family:JetBrains Mono;font-weight:700;color:#22d3ee;">${inc.toFixed(2)} 万元</span>
+                </div>
+                <div style="display:flex;justify-content:space-between;margin:5px 0;">
+                  <span style="color:#9ca3af;">2024粗结婚率：</span>
+                  <span style="font-family:JetBrains Mono;font-weight:700;color:#fb7185;">${rate.toFixed(2)} ‰</span>
+                </div>
+                <div style="display:flex;justify-content:space-between;margin:5px 0;">
+                  <span style="color:#9ca3af;">初婚人口占比：</span>
+                  <span style="font-family:JetBrains Mono;font-weight:600;color:#a78bfa;">${firstShare}%</span>
+                </div>
+                <div style="display:flex;justify-content:space-between;margin:5px 0;">
+                  <span style="color:#9ca3af;">2024登记对数：</span>
+                  <span style="font-family:JetBrains Mono;font-weight:700;color:#fbbf24;">${couples} 万对</span>
+                </div>
+              </div>
+            `;
+          }
+        },
+        xAxis: {
+          type: 'value',
+          name: '2024年居民人均可支配收入 (万元 · 国家统计局统一口径)',
+          nameLocation: 'middle',
+          nameGap: 32,
+          min: 2.3,
+          max: 9.2,
+          nameTextStyle: { color: '#9ca3af', fontSize: 12 },
+          axisLine: { lineStyle: { color: 'rgba(255, 255, 255, 0.14)' } },
+          axisTick: { show: false },
+          axisLabel: { color: '#9ca3af', fontFamily: 'JetBrains Mono', fontSize: 11, formatter: '{value}万' },
+          splitLine: { lineStyle: { color: 'rgba(255, 255, 255, 0.05)', type: 'dashed' } }
+        },
+        yAxis: {
+          type: 'value',
+          name: '2024年粗结婚率 (‰ · 《中国统计年鉴2025》)',
+          min: 3.0,
+          max: 7.8,
+          nameTextStyle: { color: '#9ca3af', fontSize: 12, padding: [0, 0, 8, 28] },
+          axisLine: { show: false },
+          axisTick: { show: false },
+          axisLabel: { color: '#9ca3af', fontFamily: 'JetBrains Mono', fontSize: 11, formatter: '{value}‰' },
+          splitLine: { lineStyle: { color: 'rgba(255, 255, 255, 0.06)', type: 'dashed' } }
+        },
+        series: [
+          {
+            name: '95% 回归置信区间带',
+            type: 'custom',
+            silent: true,
+            z: 1,
+            renderItem: (params, api) => {
+              if (params.dataIndex !== 0) return null;
+              const pointsCoord = ols.bandPolygon.map((pt) => api.coord(pt));
+              return {
+                type: 'polygon',
+                shape: { points: pointsCoord },
+                style: {
+                  fill: 'rgba(6, 182, 212, 0.10)',
+                  stroke: 'rgba(6, 182, 212, 0.24)',
+                  lineWidth: 1,
+                  lineDash: [3, 3]
+                }
+              };
+            },
+            data: [0]
+          },
+          {
+            name: 'OLS拟合线 (N=31, r = -0.348, p = 0.055)',
+            type: 'line',
+            z: 2,
+            data: ols.line,
+            symbol: 'none',
+            silent: true,
+            lineStyle: { color: 'rgba(6, 182, 212, 0.78)', width: 2, type: 'dashed' }
+          },
+          {
+            name: '31省市统一2024样本',
+            type: 'scatter',
+            z: 3,
+            data: points,
+            symbolSize: (val) => Math.max(14, Math.sqrt(val[2]) * 4.2),
+            label: {
+              show: true,
+              position: 'top',
+              distance: 4,
+              formatter: (p) => (p.value[0] >= 5.0 || p.value[1] >= 5.5 || p.value[1] <= 3.7 ? p.name : ''),
+              color: '#e5e7eb',
+              fontSize: 10,
+              fontWeight: 600
+            },
+            animationDuration: 1000
+          }
+        ]
+      };
+    }
+
+    function switchRegressionView(mode) {
+      currentRegMode = mode;
+      const btn12 = document.getElementById('btn-reg-city12');
+      const btn31 = document.getElementById('btn-reg-prov31');
+      if (mode === 'city12') {
+        btn12.className = 'px-3.5 py-1.5 rounded-full text-xs font-mono font-semibold transition-all bg-rose-500/20 text-rose-300 border border-rose-500/40';
+        btn31.className = 'px-3.5 py-1.5 rounded-full text-xs font-mono font-semibold transition-all bg-white/[0.04] text-gray-400 border border-white/10 hover:text-white';
+        document.getElementById('stat-n').textContent = 'N = 12 城市';
+        document.getElementById('stat-r').textContent = '0.6261';
+        document.getElementById('stat-r').className = 'text-rose-400 font-bold';
+        document.getElementById('stat-r2').textContent = '0.3920';
+        document.getElementById('stat-p').textContent = 't = 2.54, p = 0.0294*';
+        document.getElementById('stat-p').className = 'text-emerald-400 font-bold';
+        document.getElementById('stat-ci').textContent = '[0.081, 0.883]';
+        document.getElementById('reg-axis-hint').textContent = '悬浮气泡或点击右侧拼贴卡对比城市账单';
+        bubbleChartInstance.setOption(buildBubbleChartOption(), true);
+      } else {
+        btn31.className = 'px-3.5 py-1.5 rounded-full text-xs font-mono font-semibold transition-all bg-cyan-500/20 text-cyan-300 border border-cyan-500/40';
+        btn12.className = 'px-3.5 py-1.5 rounded-full text-xs font-mono font-semibold transition-all bg-white/[0.04] text-gray-400 border border-white/10 hover:text-white';
+        document.getElementById('stat-n').textContent = 'N = 31 省市';
+        document.getElementById('stat-r').textContent = '-0.3483';
+        document.getElementById('stat-r').className = 'text-cyan-400 font-bold';
+        document.getElementById('stat-r2').textContent = '0.1213';
+        document.getElementById('stat-p').textContent = 't = -2.00, p = 0.0548';
+        document.getElementById('stat-p').className = 'text-amber-300 font-bold';
+        document.getElementById('stat-ci').textContent = '[-0.625, 0.007]';
+        document.getElementById('reg-axis-hint').textContent = '统一2024国家统计局与民政全口径交叉验证';
+        bubbleChartInstance.setOption(buildProvRobustnessOption(), true);
+      }
     }
 
     function updateBubbleSelectedBar(cityName) {
@@ -3451,302 +3171,6 @@
     }
 
     /* -------------------------------------------------------------------------
-       4.5 SECTION 4.5: DEEP STRUCTURAL DRIVERS CHART (JOB STABILITY, UNEMPLOYMENT, EDUCATION)
-    ------------------------------------------------------------------------- */
-    function buildDeepPrerequisiteOption() {
-      const d = AUTHORITATIVE_DATA.deepStructuralDrivers;
-      const colors = ['#f59e0b', '#fbbf24', '#06b6d4', '#38bdf8', '#a78bfa', '#f43f5e'];
-      return {
-        backgroundColor: 'transparent',
-        grid: { top: 28, left: 24, right: 64, bottom: 32, containLabel: true },
-        tooltip: {
-          ...ECHARTS_TOOLTIP_STYLE,
-          trigger: 'axis',
-          axisPointer: { type: 'shadow' },
-          formatter: (params) => {
-            const p = params[0];
-            const idx = p.dataIndex;
-            return `
-              <div style="max-width:290px;">
-                <div style="font-weight:700;color:#fff;margin-bottom:6px;">${p.name.replace('\n', ' ')}</div>
-                <div style="font-family:JetBrains Mono;font-size:18px;font-weight:800;color:#fbbf24;margin-bottom:6px;">${p.value}%</div>
-                <div style="font-size:11px;color:#9ca3af;line-height:1.4;">信源：${d.prerequisiteSources[idx]}</div>
-              </div>
-            `;
-          }
-        },
-        xAxis: {
-          type: 'value',
-          max: 88,
-          name: '受访青年占比 / 统计局实测比率 (%)',
-          nameLocation: 'middle',
-          nameGap: 26,
-          nameTextStyle: { color: '#9ca3af', fontSize: 11 },
-          axisLabel: { color: '#9ca3af', fontFamily: 'JetBrains Mono', fontSize: 11, formatter: '{value}%' },
-          splitLine: { lineStyle: { color: 'rgba(255,255,255,0.06)', type: 'dashed' } }
-        },
-        yAxis: {
-          type: 'category',
-          inverse: true,
-          data: d.prerequisiteFactors,
-          axisLine: { lineStyle: { color: 'rgba(255,255,255,0.14)' } },
-          axisTick: { show: false },
-          axisLabel: { color: '#e5e7eb', fontSize: 11, lineHeight: 15 }
-        },
-        series: [
-          {
-            name: '核心指标占比 (%)',
-            type: 'bar',
-            barWidth: 22,
-            data: d.prerequisiteValues.map((val, idx) => ({
-              value: val,
-              itemStyle: {
-                borderRadius: [0, 8, 8, 0],
-                color: new echarts.graphic.LinearGradient(0, 0, 1, 0, [
-                  { offset: 0, color: 'rgba(255,255,255,0.08)' },
-                  { offset: 1, color: colors[idx] }
-                ]),
-                shadowColor: colors[idx],
-                shadowBlur: idx === 0 ? 16 : 6
-              }
-            })),
-            label: {
-              show: true,
-              position: 'right',
-              formatter: '{c}%',
-              color: '#fff',
-              fontFamily: 'JetBrains Mono',
-              fontWeight: 700,
-              fontSize: 12
-            },
-            animationDuration: 1400
-          }
-        ]
-      };
-    }
-
-    function buildDeepUnemploymentOption() {
-      const d = AUTHORITATIVE_DATA.deepStructuralDrivers;
-      return {
-        backgroundColor: 'transparent',
-        grid: { top: 52, left: 44, right: 36, bottom: 38, containLabel: true },
-        legend: {
-          top: 4,
-          left: 8,
-          textStyle: { color: '#d1d5db', fontSize: 11 }
-        },
-        tooltip: {
-          ...ECHARTS_TOOLTIP_STYLE,
-          trigger: 'axis'
-        },
-        xAxis: {
-          type: 'category',
-          boundaryGap: false,
-          data: d.months2024,
-          axisLine: { lineStyle: { color: 'rgba(255,255,255,0.14)' } },
-          axisTick: { show: false },
-          axisLabel: { color: '#9ca3af', fontFamily: 'JetBrains Mono', fontSize: 11 }
-        },
-        yAxis: {
-          type: 'value',
-          name: '城镇调查失业率 (不含在校生 · %)',
-          min: 3,
-          max: 21,
-          nameTextStyle: { color: '#fbbf24', fontSize: 11 },
-          axisLabel: { color: '#9ca3af', fontFamily: 'JetBrains Mono', fontSize: 11, formatter: '{value}%' },
-          splitLine: { lineStyle: { color: 'rgba(255,255,255,0.06)', type: 'dashed' } }
-        },
-        series: [
-          {
-            name: '16–24岁青年调查失业率 (%)',
-            type: 'line',
-            smooth: 0.35,
-            symbol: 'circle',
-            symbolSize: 8,
-            data: d.youthUnemployment16to24,
-            lineStyle: { width: 3.5, color: '#f59e0b', shadowColor: '#f59e0b', shadowBlur: 14 },
-            itemStyle: { color: '#f59e0b', borderColor: '#fff', borderWidth: 1.5 },
-            areaStyle: {
-              color: new echarts.graphic.LinearGradient(0, 0, 0, 1, [
-                { offset: 0, color: 'rgba(245, 158, 11, 0.32)' },
-                { offset: 1, color: 'rgba(245, 158, 11, 0.0)' }
-              ])
-            },
-            markPoint: {
-              data: [{ type: 'max', name: '毕业季峰值' }],
-              itemStyle: { color: '#f43f5e' },
-              label: { formatter: '{c}%', fontFamily: 'JetBrains Mono', fontSize: 10 }
-            }
-          },
-          {
-            name: '25–29岁初婚主力段调查失业率 (%)',
-            type: 'line',
-            smooth: 0.35,
-            symbol: 'diamond',
-            symbolSize: 8,
-            data: d.primeMarriageUnemployment25to29,
-            lineStyle: { width: 3, color: '#06b6d4' },
-            itemStyle: { color: '#06b6d4', borderColor: '#07080c', borderWidth: 1.5 }
-          },
-          {
-            name: '全国城镇总体调查失业率 (%)',
-            type: 'line',
-            smooth: 0.3,
-            symbol: 'emptyCircle',
-            symbolSize: 6,
-            data: d.overallUrbanUnemployment,
-            lineStyle: { width: 2, type: 'dashed', color: '#9ca3af' },
-            itemStyle: { color: '#9ca3af' }
-          }
-        ]
-      };
-    }
-
-    function buildDeepEducationOption() {
-      const d = AUTHORITATIVE_DATA.deepStructuralDrivers;
-      return {
-        backgroundColor: 'transparent',
-        grid: { top: 52, left: 48, right: 36, bottom: 38, containLabel: true },
-        legend: {
-          top: 4,
-          left: 8,
-          textStyle: { color: '#d1d5db', fontSize: 11 }
-        },
-        tooltip: {
-          ...ECHARTS_TOOLTIP_STYLE,
-          trigger: 'axis',
-          axisPointer: { type: 'shadow' }
-        },
-        xAxis: {
-          type: 'category',
-          data: d.educationLevels,
-          axisLine: { lineStyle: { color: 'rgba(255,255,255,0.14)' } },
-          axisTick: { show: false },
-          axisLabel: { color: '#e5e7eb', fontSize: 12, fontWeight: 600 }
-        },
-        yAxis: {
-          type: 'value',
-          name: '七普实测平均初婚年龄 (岁)',
-          min: 20,
-          max: 29,
-          nameTextStyle: { color: '#22d3ee', fontSize: 11 },
-          axisLabel: { color: '#9ca3af', fontFamily: 'JetBrains Mono', fontSize: 11, formatter: '{value}岁' },
-          splitLine: { lineStyle: { color: 'rgba(255,255,255,0.06)', type: 'dashed' } }
-        },
-        series: [
-          {
-            name: '男性平均初婚年龄 (岁)',
-            type: 'bar',
-            barWidth: 22,
-            data: d.eduMaleAge,
-            itemStyle: {
-              borderRadius: [6, 6, 0, 0],
-              color: new echarts.graphic.LinearGradient(0, 0, 0, 1, [
-                { offset: 0, color: '#38bdf8' },
-                { offset: 1, color: 'rgba(56, 189, 248, 0.2)' }
-              ])
-            },
-            label: { show: true, position: 'top', formatter: '{c}', color: '#38bdf8', fontFamily: 'JetBrains Mono', fontSize: 10 }
-          },
-          {
-            name: '女性平均初婚年龄 (岁)',
-            type: 'bar',
-            barWidth: 22,
-            data: d.eduFemaleAge,
-            itemStyle: {
-              borderRadius: [6, 6, 0, 0],
-              color: new echarts.graphic.LinearGradient(0, 0, 0, 1, [
-                { offset: 0, color: '#f43f5e' },
-                { offset: 1, color: 'rgba(244, 63, 94, 0.2)' }
-              ])
-            },
-            label: { show: true, position: 'top', formatter: '{c}', color: '#fb7185', fontFamily: 'JetBrains Mono', fontSize: 10 }
-          },
-          {
-            name: '总体平均初婚年龄 (岁)',
-            type: 'line',
-            smooth: 0.25,
-            symbol: 'circle',
-            symbolSize: 9,
-            data: d.eduTotalAge,
-            lineStyle: { width: 3, color: '#fbbf24', shadowColor: '#fbbf24', shadowBlur: 12 },
-            itemStyle: { color: '#fbbf24', borderColor: '#fff', borderWidth: 2 }
-          }
-        ]
-      };
-    }
-
-    function initDeepDriversChart() {
-      const dom = document.getElementById('chart-deep-drivers');
-      if (!dom) return;
-      deepDriversChartInstance = echarts.init(dom);
-
-      const subtitleMap = {
-        prerequisite: '● 实证对比：工作与收入预期稳定（76.4%）超越购房（61.8%）成为青年步入婚姻第一前提',
-        unemployment: '● 国家统计局2024实测：16–24岁青年调查失业率在13.2%–18.8%波动，求稳成为青年首要理性选择',
-        education: '● 《中国人口普查年鉴-2020》：研究生初婚年龄（26.97岁）较初中及以下（22.92岁）推迟4.05年'
-      };
-
-      function switchDeepView(viewMode) {
-        const deepTabs = document.querySelectorAll('#deep-tab-group .deep-tab-btn');
-        deepTabs.forEach((b) => {
-          if (b.getAttribute('data-deepview') === viewMode) {
-            b.classList.add('active');
-          } else {
-            b.classList.remove('active');
-          }
-        });
-        document.getElementById('deep-chart-subtitle').textContent = subtitleMap[viewMode] || subtitleMap.prerequisite;
-        if (viewMode === 'unemployment') {
-          deepDriversChartInstance.setOption(buildDeepUnemploymentOption(), true);
-        } else if (viewMode === 'education') {
-          deepDriversChartInstance.setOption(buildDeepEducationOption(), true);
-        } else {
-          deepDriversChartInstance.setOption(buildDeepPrerequisiteOption(), true);
-        }
-      }
-
-      ScrollTrigger.create({
-        trigger: '#chart-deep-drivers',
-        start: 'top 80%',
-        onEnter: () => {
-          if (!deepDriversChartRendered) {
-            deepDriversChartInstance.setOption(buildDeepPrerequisiteOption());
-            deepDriversChartRendered = true;
-          }
-        }
-      });
-
-      document.querySelectorAll('#deep-tab-group .deep-tab-btn').forEach((btn) => {
-        btn.addEventListener('click', () => {
-          switchDeepView(btn.getAttribute('data-deepview'));
-        });
-      });
-
-      const cards = document.querySelectorAll('.driver-card');
-      cards.forEach((card) => {
-        card.addEventListener('click', () => {
-          const idx = parseInt(card.getAttribute('data-driver-idx') || '0', 10);
-          const targetView = card.getAttribute('data-target-view') || 'prerequisite';
-          const info = AUTHORITATIVE_DATA.deepStructuralDrivers.driverCards[idx];
-          if (!info) return;
-
-          cards.forEach((c) => c.classList.remove('active'));
-          card.classList.add('active');
-
-          document.getElementById('inspector-rank-watermark').textContent = info.rank;
-          document.getElementById('inspector-badge').textContent = `DEEP DRIVER ${info.rank} · 核心本质解剖`;
-          document.getElementById('inspector-metric').textContent = info.metric;
-          document.getElementById('inspector-title').textContent = info.title;
-          document.getElementById('inspector-detail').textContent = info.detail;
-          document.getElementById('inspector-source').textContent = `信源：${info.source}`;
-
-          switchDeepView(targetView);
-        });
-      });
-    }
-
-    /* -------------------------------------------------------------------------
        5. INITIALIZE ALL & RESIZE LISTENER
     ------------------------------------------------------------------------- */
     window.addEventListener('DOMContentLoaded', () => {
@@ -3756,225 +3180,14 @@
       initChinaMapChart();
       initBubbleChart();
       initWorkplaceChart();
-      initDeepDriversChart();
 
       window.addEventListener('resize', () => {
         if (trendChartInstance) trendChartInstance.resize();
         if (chinaMapChartInstance) chinaMapChartInstance.resize();
         if (bubbleChartInstance) bubbleChartInstance.resize();
         if (workplaceChartInstance) workplaceChartInstance.resize();
-        if (deepDriversChartInstance) deepDriversChartInstance.resize();
       });
     });
   </script>
-<script>
-    // =========================================================================
-    // CHAPTER 06 INTERACTIVE CONTROLLER (时代四大特征 & 地域四大格局联动逻辑)
-    // =========================================================================
-    (function initChapter6Interactions() {
-      const SYNTH_DATA = {
-        era: [
-          {
-            code: "01 / ERA",
-            title: "从“生存本能”转向“确定性契约”",
-            highlight: "76.4% 青年视稳定为第一锚点",
-            colorClass: "amber",
-            statL: { label: "求稳首选体制/国企", val: "69.9%" },
-            statR: { label: "16-24岁青年失业率峰值", val: "18.8%" },
-            past: "2010年生活逻辑：24岁顺理成章成家，以“双职工+家庭纽带”共同抵御初期生活不确定性，家庭被视为最小风险共担单位。",
-            now: "2025年时代逻辑：灵活就业达2亿人，面对职业生涯的高波动性，没有稳固岗位现金流前，绝不盲目进入长周期、高负债的家庭契约。",
-            analysis: "房价与租金只是成家成本的“分子”，而岗位稳定性与可持续收入预期才是“分母”。当年轻人对未来缺乏远期确定性时，推迟甚至拒绝成家就成为抵御个体财务断崖的最理性风控选择。"
-          },
-          {
-            code: "02 / ERA",
-            title: "从“24岁早婚普婚”迈入“30岁晚婚新纪元”",
-            highlight: "全国初婚十年延后 3.78岁 · 京沪破30岁",
-            colorClass: "cyan",
-            statL: { label: "高教毛入学率跃升", val: "26.5% ➔ 60.2%" },
-            statR: { label: "全国女性平均初婚", val: "24.89岁 ➔ 28.67岁" },
-            past: "2010年生命周期：高中或大专毕业后直接步入职场，22—24岁顺理成章进入恋爱并完成初婚登记，社会整体处于“普婚”轨道。",
-            now: "2025年生命周期：高校毕业生达1179万人，本硕深造（研究生初婚26.97岁）叠加3—5年立业积累期，初婚黄金窗口被系统性推后至28—32岁。",
-            analysis: "教育年限扩张推动了青年自我意识的觉醒与职业追求，但同时也大幅压缩了建立亲密关系的时间窗口；30岁以上登记人群已逼近半数，“晚婚”已从大城市精英现象扩散为全社会常态。"
-          },
-          {
-            code: "03 / ERA",
-            title: "从“感性结合”转向“防御性风控精算”",
-            highlight: "34.8倍房价收入比 · 101万元直接育儿账单",
-            colorClass: "rose",
-            statL: { label: "一线城市百城房价收入比", val: "26.5x – 34.8x" },
-            statR: { label: "上海0-17岁直接养育成本", val: "¥1,010,130" },
-            past: "2010年资产门槛：婚房首付多在普通工薪阶层承受区间，租金支出与学前育儿教育尚未形成不可逾越的刚性成本高墙。",
-            now: "2025年资产门槛：一线城市超四分之一房租占收入比，叠加百万级直接育儿开支，迫使年轻人用时间换空间，拉长储蓄准备期以对冲返贫风险。",
-            analysis: "婚姻由传统的两情相悦演化为一次严密的“家庭资产负债表与现金流测算”。高安居门槛与高养育成本形成了强烈的棘轮效应，推迟初婚成为年轻人规避财务脆弱性的理性选择。"
-          },
-          {
-            code: "04 / ERA",
-            title: "从“家庭内部消化”转向“性别与时间博弈”",
-            highlight: "周工时49.0小时 · 女性晋升惩罚达 4.48倍",
-            colorClass: "sky",
-            statL: { label: "企业周工时 (超法定11.4%)", val: "49.0 小时/周" },
-            statR: { label: "女性婚育晋升受阻比例", val: "13.0% (男仅2.9%)" },
-            past: "2010年分工模式：熟人社会隔代照料网络健全，家庭内部性别时间分工相对具有弹性托底，育儿对女性职业发展的冲击相对平缓。",
-            now: "2025年分工模式：异地打拼脱离熟人宗族支持，3岁以下托育率仅7.86%，超时加班与母职晋升惩罚直接逼迫女性推迟或放弃婚育。",
-            analysis: "当全社会陷入周工时49小时的“时间贫困”，女性面临生育即失去职场跃迁机会的残酷剪刀差（4.48倍）。高学历女性推迟结婚，实质上是为自身职业生存与经济独立争取安全空间。"
-          }
-        ],
-        region: [
-          {
-            code: "01 / REGION",
-            title: "东北与京沪：“一北一东”双峰晚婚极",
-            highlight: "黑 31.48岁 (全国最晚) · 沪 30.10岁",
-            cities: ["黑龙江 31.48岁", "辽宁 29.79岁", "上海 30.10岁", "北京 29.80岁"],
-            statL: { label: "黑龙江城镇化率", val: "66.2%" },
-            statR: { label: "上海房价收入比", val: "26.5x" },
-            analysis: "全国最晚婚并非仅在超大城市：东北因先发工业化、高城镇化、独生子女率高及青年人口外流，形成了高初婚年龄与低结婚率；而京沪则代表着极端生活成本、高职场节奏与独立个体文化塑造的都市晚婚极值。"
-          },
-          {
-            code: "02 / REGION",
-            title: "珠三角与长三角：青年虹吸与高成本分化极",
-            highlight: "广东 102.38万人 (总量全国第1) · 婚房首付门槛拉长周期",
-            cities: ["广东 102.38万人", "浙江 45.41万人", "深圳 34.8x PIR", "杭州 14.8x PIR"],
-            statL: { label: "广东跨省流入人口", val: "2962万人" },
-            statR: { label: "深圳百城房价收入比", val: "34.8 年" },
-            analysis: "人口净流入支撑了庞大的婚姻登记基数（广东连年全国第1），但珠三角与长三角核心城市居高不下的购房门槛，导致青年呈现出“结婚人口基数大、但个体准备周期极长”的结构性分化。"
-          },
-          {
-            code: "03 / REGION",
-            title: "中原与华北县域：人口基本盘与礼俗挤压极",
-            highlight: "河南 47.13万对 · 山东 35.30万对 · 县城婚房+彩礼双重挤压",
-            cities: ["河南 47.13万对", "山东 35.30万对", "河北 27.60万对", "彩礼 10-25万元"],
-            statL: { label: "中原初婚年龄均值", val: "超 29.0岁" },
-            statR: { label: "一次性彩礼折合收入", val: "当地 3-6年" },
-            analysis: "人口大省提供了全国结婚登记的“基本盘”，但在下沉市场，传统婚嫁中的县城商品房刚需与高额彩礼形成了高昂的“一次性启动门槛”，年轻男性必须延长打工储蓄期，使中部省份初婚年龄快速向29岁靠拢。"
-          },
-          {
-            code: "04 / REGION",
-            title: "西南高原与稳房价省会：早婚高率缓冲绿洲",
-            highlight: "西藏 14.92‰ (结婚率第1) · 贵州 13.71‰ · 长沙 6.5x PIR",
-            cities: ["西藏 14.92‰", "贵州 13.71‰ (初婚27.26岁)", "青海 13.12‰", "长沙 6.5x PIR"],
-            statL: { label: "西藏初婚登记占比", val: "90.04%" },
-            statR: { label: "长沙房价收入比", val: "仅 6.5x" },
-            analysis: "西藏、贵州、青海稳居全国结婚率前三，反映了多元婚育文化与相对宽松的宗族心理托底；而长沙凭借全国省会中最低的房价收入比（6.5x），成为超大城市中罕见的“青年安居低压绿洲”，实证了稳房价对维持婚育活力的关键支撑。"
-          }
-        ]
-      };
-
-      // Tab switcher logic
-      const tabBtns = document.querySelectorAll('.synth-nav-btn');
-      const panels = {
-        era: document.getElementById('synth-panel-era'),
-        region: document.getElementById('synth-panel-region'),
-        matrix: document.getElementById('synth-panel-matrix')
-      };
-
-      tabBtns.forEach(btn => {
-        btn.addEventListener('click', function() {
-          const tabKey = this.dataset.tab;
-          tabBtns.forEach(b => {
-            b.className = 'synth-nav-btn px-5 py-2.5 rounded-xl text-xs sm:text-sm font-serif font-bold transition-all flex items-center gap-2 text-gray-300 hover:text-white hover:bg-white/5 border border-transparent';
-          });
-          this.className = 'synth-nav-btn active px-5 py-2.5 rounded-xl text-xs sm:text-sm font-serif font-bold transition-all flex items-center gap-2 bg-gradient-to-r from-rose-600 to-rose-500 text-white shadow-lg shadow-rose-900/40';
-
-          Object.keys(panels).forEach(k => {
-            if (panels[k]) {
-              if (k === tabKey) {
-                panels[k].classList.remove('hidden');
-              } else {
-                panels[k].classList.add('hidden');
-              }
-            }
-          });
-        });
-      });
-
-      // Era Inspector logic
-      const eraCards = document.querySelectorAll('.synth-era-card');
-      eraCards.forEach(card => {
-        card.addEventListener('click', function() {
-          const idx = parseInt(this.dataset.eraIdx, 10);
-          eraCards.forEach(c => {
-            c.classList.remove('active', 'bg-white/[0.06]');
-            c.classList.add('opacity-80', 'bg-white/[0.03]');
-          });
-          this.classList.add('active', 'bg-white/[0.06]');
-          this.classList.remove('opacity-80');
-
-          const d = SYNTH_DATA.era[idx];
-          if (!d) return;
-
-          const inspectCode = document.getElementById('era-inspect-code');
-          const inspectTitle = document.getElementById('era-inspect-title');
-          const inspectHighlight = document.getElementById('era-inspect-highlight');
-          const statLLabel = document.getElementById('era-stat-l-label');
-          const statLVal = document.getElementById('era-stat-l-val');
-          const statRLabel = document.getElementById('era-stat-r-label');
-          const statRVal = document.getElementById('era-stat-r-val');
-          const inspectPast = document.getElementById('era-inspect-past');
-          const inspectNow = document.getElementById('era-inspect-now');
-          const inspectAnalysis = document.getElementById('era-inspect-analysis');
-
-          if (inspectCode) inspectCode.textContent = d.code;
-          if (inspectTitle) inspectTitle.textContent = d.title;
-          if (inspectHighlight) inspectHighlight.textContent = d.highlight;
-          if (statLLabel) statLLabel.textContent = d.statL.label;
-          if (statLVal) statLVal.textContent = d.statL.val;
-          if (statRLabel) statRLabel.textContent = d.statR.label;
-          if (statRVal) statRVal.textContent = d.statR.val;
-          if (inspectPast) inspectPast.textContent = d.past;
-          if (inspectNow) inspectNow.textContent = d.now;
-          if (inspectAnalysis) inspectAnalysis.textContent = d.analysis;
-        });
-      });
-
-      // Regional Inspector logic
-      const regCards = document.querySelectorAll('.synth-reg-card');
-      function updateRegionInspector(idx) {
-        const d = SYNTH_DATA.region[idx];
-        if (!d) return;
-
-        const inspectCode = document.getElementById('reg-inspect-code');
-        const inspectTitle = document.getElementById('reg-inspect-title');
-        const inspectHighlight = document.getElementById('reg-inspect-highlight');
-        const inspectCities = document.getElementById('reg-inspect-cities');
-        const statLLabel = document.getElementById('reg-stat-l-label');
-        const statLVal = document.getElementById('reg-stat-l-val');
-        const statRLabel = document.getElementById('reg-stat-r-label');
-        const statRVal = document.getElementById('reg-stat-r-val');
-        const inspectAnalysis = document.getElementById('reg-inspect-analysis');
-
-        if (inspectCode) inspectCode.textContent = d.code;
-        if (inspectTitle) inspectTitle.textContent = d.title;
-        if (inspectHighlight) inspectHighlight.textContent = d.highlight;
-        if (statLLabel) statLLabel.textContent = d.statL.label;
-        if (statLVal) statLVal.textContent = d.statL.val;
-        if (statRLabel) statRLabel.textContent = d.statR.label;
-        if (statRVal) statRVal.textContent = d.statR.val;
-        if (inspectAnalysis) inspectAnalysis.textContent = d.analysis;
-
-        if (inspectCities) {
-          inspectCities.innerHTML = d.cities.map(c => 
-            `<span class="px-2.5 py-1 rounded-lg text-xs font-mono font-bold bg-white/5 border border-white/10 text-white hover:border-rose-400/50 transition-colors">${c}</span>`
-          ).join('');
-        }
-      }
-
-      regCards.forEach(card => {
-        card.addEventListener('click', function() {
-          const idx = parseInt(this.dataset.regIdx, 10);
-          regCards.forEach(c => {
-            c.classList.remove('active', 'bg-white/[0.06]');
-            c.classList.add('opacity-80', 'bg-white/[0.03]');
-          });
-          this.classList.add('active', 'bg-white/[0.06]');
-          this.classList.remove('opacity-80');
-
-          updateRegionInspector(idx);
-        });
-      });
-
-      // Initialize default regional cities
-      updateRegionInspector(0);
-    })();
-</script>
 </body>
 </html>
