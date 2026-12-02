@@ -604,6 +604,23 @@
         malePercentages:   [44.8, 11.5, 9.2,  17.4, 2.9,  4.7]
       },
 
+      // 4B. 东亚跨国初婚年龄对比与拐点镜像（日本厚生劳动省 + 韩国统计厅KOSIS + 中国七普/上海民政）
+      eastAsiaMirror: {
+        years: ['1990', '2000', '2010', '2020', '2023', '2024'],
+        female: {
+          japan:    [25.90, 27.00, 28.80, 29.40, 29.70, null],
+          korea:    [24.78, 26.49, 28.91, 30.78, 31.45, 31.55],
+          china:    [null,  null,  24.00, 27.95, null,  null],
+          shanghai: [null,  null,  null,  null,  29.20, 29.50]
+        },
+        male: {
+          japan:    [28.40, 28.80, 30.50, 31.00, 31.10, null],
+          korea:    [27.79, 29.28, 31.84, 33.23, 33.97, 33.86],
+          china:    [null,  null,  25.75, 29.38, null,  null],
+          shanghai: [null,  null,  null,  null,  30.60, 30.80]
+        }
+      },
+
       // 5. 2010 vs 2024 青年人生时钟错位刻度（100% 实测锚点）
       lifeClockMilestones: [
         {
@@ -936,7 +953,8 @@
           <a href="#section-china-map" class="text-sky-400 hover:text-sky-300 font-semibold transition-colors">03/白蓝中国版图</a>
           <a href="#section-cost" class="hover:text-rose-400 transition-colors">04/百万育儿与房租</a>
           <a href="#section-workplace" class="hover:text-violet-400 transition-colors">05/49h工时与母职</a>
-          <a href="#section-references" class="hover:text-emerald-400 transition-colors">06/权威信源</a>
+          <a href="#section-east-asia" class="hover:text-amber-300 transition-colors">06/东亚镜像</a>
+          <a href="#section-references" class="hover:text-emerald-400 transition-colors">07/权威信源</a>
         </nav>
       </div>
     </header>
@@ -1854,6 +1872,102 @@
   </section>
 
   <!-- =========================================================================
+       SECTION 4B (CHAPTER 05): 东亚镜像与拐点推演（中·日·韩 1990–2024 跨国轨迹对比）
+  ========================================================================== -->
+  <section id="section-east-asia" class="relative py-28 sm:py-36 px-6 border-t border-white/[0.06] overflow-hidden">
+    <div data-parallax="65" class="hollow-watermark font-mono font-black text-[15vw] leading-none absolute top-12 left-0 select-none">
+      1990→2024
+    </div>
+
+    <div class="max-w-7xl mx-auto relative z-10">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-end mb-12">
+        <div class="lg:col-span-8 reveal-up">
+          <div class="inline-flex items-center gap-2 text-xs font-mono uppercase tracking-widest text-amber-300 mb-3">
+            <span>CHAPTER 05 / EAST ASIAN MIRROR &amp; INFLECTION POINT</span>
+          </div>
+          <h2 class="font-serif text-3xl sm:text-5xl font-bold text-white leading-tight">
+            东亚镜像与拐点推演：<br />
+            <span class="text-amber-300 font-normal">日韩34年曲线走到了哪一步？中国何时迎来拐点？</span>
+          </h2>
+        </div>
+        <div class="lg:col-span-4 reveal-up">
+          <p class="font-hand text-2xl text-cyan-300 leading-snug">
+            “2020年中国初婚年龄约处于日韩2004年位置；而上海2024（女29.5/男30.8）已追平日本2023高位平台。”
+          </p>
+        </div>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-stretch">
+        <!-- Left 8 Cols: China-Japan-Korea Trajectory Comparison Chart -->
+        <div class="lg:col-span-8 glass-card rounded-3xl p-4 sm:p-7 flex flex-col justify-between">
+          <div class="flex flex-wrap items-center justify-between gap-3 pb-4 mb-2 border-b border-white/[0.06]">
+            <div class="flex flex-wrap items-center gap-2" id="east-asia-tab-group">
+              <button id="btn-ea-female" onclick="switchEastAsiaGender('female')" class="px-3.5 py-1.5 rounded-full text-xs font-mono font-semibold transition-all bg-rose-500/20 text-rose-300 border border-rose-500/40">
+                女性初婚年龄轨迹 (1990–2024)
+              </button>
+              <button id="btn-ea-male" onclick="switchEastAsiaGender('male')" class="px-3.5 py-1.5 rounded-full text-xs font-mono font-semibold transition-all bg-white/[0.04] text-gray-400 border border-white/10 hover:text-white">
+                男性初婚年龄轨迹 (1990–2024)
+              </button>
+            </div>
+            <span class="text-[11px] font-mono text-amber-300 bg-amber-500/10 px-2.5 py-1 rounded-full border border-amber-500/30">
+              阴影带：日本 2010–2023 高位钝化平台期
+            </span>
+          </div>
+
+          <div id="chart-east-asia" class="w-full h-[440px] sm:h-[480px]"></div>
+
+          <div class="mt-4 pt-3 border-t border-white/[0.06] flex flex-col sm:flex-row sm:items-center justify-between gap-2 text-[11px] font-mono text-gray-400">
+            <div>
+              <span class="text-amber-300 font-semibold">[权威跨国信源]</span>
+              日本厚生劳动省《人口动态统计》(1990–2023)；韩国统计厅 KOSIS (1990–2024)；国家统计局《中国人口普查年鉴-2020》；上海市民政局。
+            </div>
+            <div class="text-gray-500 shrink-0">同口径对比：全国登记/普查平均初婚年龄</div>
+          </div>
+        </div>
+
+        <!-- Right 4 Cols: 3 Structured Insight Cards -->
+        <div class="lg:col-span-4 flex flex-col justify-between gap-5">
+          <div class="glass-card rounded-2xl p-5 border-l-4 border-l-cyan-400">
+            <div class="text-[11px] font-mono uppercase tracking-widest text-cyan-400 mb-1">
+              JAPAN · 高位钝化平台期 (2010–2023)
+            </div>
+            <h4 class="font-serif text-lg font-bold text-white mb-2">
+              日本样本：男 31.1 岁 / 女 29.7 岁止步
+            </h4>
+            <p class="text-xs text-gray-300 leading-relaxed">
+              日本初婚年龄在 1990–2010 年快速上扬后，2010 至 2023 年十余年间仅微涨 0.6–0.9 岁（男 30.5→31.1 岁，女 28.8→29.7 岁）。但这并非“早婚回暖”，而是<strong>终身不婚率飙升后留下的统计平台</strong>。
+            </p>
+          </div>
+
+          <div class="glass-card rounded-2xl p-5 border-l-4 border-l-amber-400">
+            <div class="text-[11px] font-mono uppercase tracking-widest text-amber-300 mb-1">
+              SOUTH KOREA · 极限社会天花板预警
+            </div>
+            <h4 class="font-serif text-lg font-bold text-white mb-2">
+              韩国样本：男 33.86 岁 / 女 31.55 岁
+            </h4>
+            <p class="text-xs text-gray-300 leading-relaxed">
+              受高房价与职场高压挤压，韩国 1990–2024 年男女初婚推迟逾 6 岁；2024 年男性初婚均龄在 33.97 岁后首次微降 0.11 岁至 33.86 岁，女性升至 31.55 岁，逼近生育与社会结构极限。
+            </p>
+          </div>
+
+          <div class="glass-card rounded-2xl p-5 border-l-4 border-l-rose-500">
+            <div class="text-[11px] font-mono uppercase tracking-widest text-rose-400 mb-1">
+              INFLECTION FORECAST · 中国拐点双重情景
+            </div>
+            <h4 class="font-serif text-lg font-bold text-white mb-2">
+              被动天花板 vs 主动托底型拐点
+            </h4>
+            <p class="text-xs text-gray-300 leading-relaxed">
+              上海（男 30.8 / 女 29.5）已提前触及日本平台线。若仅靠市场自发调整，中国曲线将在 2025–2030 年间滑向“日韩式被动平台”；唯有<strong>保障性安居、工时回归 44h 与分担母职成本</strong>协同发力，方能迎来良性拐点。
+            </p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- =========================================================================
        SECTION 5: 权威数据信源与口径说明 + 杂志级终章结语
   ========================================================================== -->
   <section id="section-references" class="relative py-28 px-6 border-t border-white/[0.06] overflow-hidden">
@@ -1921,6 +2035,12 @@
                   <td class="py-3.5 px-5">国家统计局月度/年度劳动力调查数据；智联招聘《2024中国女性职场现状调查报告》</td>
                   <td class="py-3.5 px-5">企业就业人员调查周实际平均工时；智联招聘覆盖全国职场白领性别对比抽样调查。</td>
                 </tr>
+                <tr>
+                  <td class="py-3.5 px-5 font-medium text-white">东亚跨国初婚年龄序列</td>
+                  <td class="py-3.5 px-5 font-mono text-amber-300">日本2023：男31.1 / 女29.7<br/>韩国2024：男33.86 / 女31.55</td>
+                  <td class="py-3.5 px-5">日本厚生劳动省《人口动态统计》(1990–2023)；韩国统计厅 KOSIS (1990–2024)</td>
+                  <td class="py-3.5 px-5">东亚邻国三十年长周期平均初婚年龄实测序列，用于与中国全国及上海坐标进行拐点镜像对照。</td>
+                </tr>
               </tbody>
             </table>
           </div>
@@ -1975,11 +2095,13 @@
     let chinaMapChartInstance = null;
     let bubbleChartInstance = null;
     let workplaceChartInstance = null;
+    let eastAsiaChartInstance = null;
 
     let trendChartRendered = false;
     let chinaMapChartRendered = false;
     let bubbleChartRendered = false;
     let workplaceChartRendered = false;
+    let eastAsiaChartRendered = false;
     let currentSelectedProvince = '广东';
 
     /* -------------------------------------------------------------------------
@@ -3371,6 +3493,182 @@
     }
 
     /* -------------------------------------------------------------------------
+       4B. SECTION 5: EAST ASIAN MIRROR CHART (CHINA / JAPAN / KOREA)
+    ------------------------------------------------------------------------- */
+    function buildEastAsiaChartOption(gender = 'female') {
+      const m = AUTHORITATIVE_DATA.eastAsiaMirror;
+      const d = m[gender] || m.female;
+      const isFemale = gender === 'female';
+
+      return {
+        backgroundColor: 'transparent',
+        grid: { top: 58, left: 48, right: 44, bottom: 42, containLabel: true },
+        legend: {
+          top: 4,
+          left: 8,
+          textStyle: { color: '#9ca3af', fontSize: 11 },
+          data: [
+            isFemale ? '韩国女性 (统计厅)' : '韩国男性 (统计厅)',
+            isFemale ? '日本女性 (厚生劳动省)' : '日本男性 (厚生劳动省)',
+            isFemale ? '中国全国女性 (人口普查)' : '中国全国男性 (人口普查)',
+            isFemale ? '上海女性 (民政实测)' : '上海男性 (民政实测)'
+          ]
+        },
+        tooltip: {
+          ...ECHARTS_TOOLTIP_STYLE,
+          trigger: 'axis'
+        },
+        xAxis: {
+          type: 'category',
+          data: m.years,
+          axisLine: { lineStyle: { color: 'rgba(255,255,255,0.14)' } },
+          axisTick: { show: false },
+          axisLabel: { color: '#e5e7eb', fontFamily: 'JetBrains Mono', fontSize: 12, margin: 14 }
+        },
+        yAxis: {
+          type: 'value',
+          name: isFemale ? '女性平均初婚年龄 (岁)' : '男性平均初婚年龄 (岁)',
+          min: isFemale ? 23.0 : 25.0,
+          max: isFemale ? 33.0 : 35.0,
+          nameTextStyle: { color: '#9ca3af', fontSize: 11 },
+          axisLabel: { color: '#9ca3af', fontFamily: 'JetBrains Mono', fontSize: 11, formatter: '{value}岁' },
+          splitLine: { lineStyle: { color: 'rgba(255,255,255,0.06)', type: 'dashed' } }
+        },
+        series: [
+          {
+            name: isFemale ? '韩国女性 (统计厅)' : '韩国男性 (统计厅)',
+            type: 'line',
+            smooth: 0.3,
+            symbol: 'circle',
+            symbolSize: 8,
+            data: d.korea,
+            lineStyle: { width: 3, color: '#f59e0b' },
+            itemStyle: { color: '#f59e0b', borderColor: '#fff', borderWidth: 1.5 },
+            labelLayout: { hideOverlap: true },
+            label: {
+              show: true,
+              position: 'top',
+              formatter: (p) => (p.value ? `${p.value.toFixed(2)}` : ''),
+              color: '#fbbf24',
+              fontFamily: 'JetBrains Mono',
+              fontSize: 10,
+              textBorderColor: '#07080c',
+              textBorderWidth: 3
+            }
+          },
+          {
+            name: isFemale ? '日本女性 (厚生劳动省)' : '日本男性 (厚生劳动省)',
+            type: 'line',
+            smooth: 0.3,
+            symbol: 'diamond',
+            symbolSize: 9,
+            data: d.japan,
+            lineStyle: { width: 3, color: '#06b6d4' },
+            itemStyle: { color: '#06b6d4', borderColor: '#fff', borderWidth: 1.5 },
+            labelLayout: { hideOverlap: true },
+            label: {
+              show: true,
+              position: 'bottom',
+              formatter: (p) => (p.value ? `${p.value.toFixed(1)}` : ''),
+              color: '#22d3ee',
+              fontFamily: 'JetBrains Mono',
+              fontSize: 10,
+              textBorderColor: '#07080c',
+              textBorderWidth: 3
+            },
+            markArea: {
+              silent: true,
+              itemStyle: { color: 'rgba(6, 182, 212, 0.08)', borderColor: 'rgba(6, 182, 212, 0.25)', borderWidth: 1, borderType: 'dashed' },
+              label: {
+                show: true,
+                position: 'insideTop',
+                formatter: '日本 2010–2023 高位钝化平台区',
+                color: '#67e8f9',
+                fontSize: 10,
+                fontFamily: 'JetBrains Mono'
+              },
+              data: [[{ xAxis: '2010' }, { xAxis: '2023' }]]
+            }
+          },
+          {
+            name: isFemale ? '中国全国女性 (人口普查)' : '中国全国男性 (人口普查)',
+            type: 'line',
+            smooth: 0.2,
+            symbol: 'circle',
+            symbolSize: 10,
+            data: d.china,
+            lineStyle: { width: 3.5, color: '#f43f5e', shadowColor: '#f43f5e', shadowBlur: 12 },
+            itemStyle: { color: '#f43f5e', borderColor: '#fff', borderWidth: 2 },
+            labelLayout: { hideOverlap: true },
+            label: {
+              show: true,
+              position: 'bottom',
+              formatter: (p) => (p.value ? `中国 ${p.value.toFixed(2)}` : ''),
+              color: '#fb7185',
+              fontFamily: 'JetBrains Mono',
+              fontSize: 11,
+              fontWeight: 700,
+              textBorderColor: '#07080c',
+              textBorderWidth: 3
+            }
+          },
+          {
+            name: isFemale ? '上海女性 (民政实测)' : '上海男性 (民政实测)',
+            type: 'line',
+            symbol: 'rect',
+            symbolSize: 10,
+            data: d.shanghai,
+            lineStyle: { width: 2.5, type: 'dashed', color: '#ec4899' },
+            itemStyle: { color: '#ec4899', borderColor: '#fff', borderWidth: 2 },
+            labelLayout: { hideOverlap: true },
+            label: {
+              show: true,
+              position: 'left',
+              formatter: (p) => (p.dataIndex === 5 && p.value ? `上海2024: ${p.value.toFixed(1)}岁 (交汇日本平台)` : ''),
+              color: '#f9a8d4',
+              fontFamily: 'JetBrains Mono',
+              fontSize: 10,
+              fontWeight: 700,
+              textBorderColor: '#07080c',
+              textBorderWidth: 3
+            }
+          }
+        ]
+      };
+    }
+
+    function switchEastAsiaGender(gender) {
+      const btnF = document.getElementById('btn-ea-female');
+      const btnM = document.getElementById('btn-ea-male');
+      if (gender === 'female') {
+        btnF.className = 'px-3.5 py-1.5 rounded-full text-xs font-mono font-semibold transition-all bg-rose-500/20 text-rose-300 border border-rose-500/40';
+        btnM.className = 'px-3.5 py-1.5 rounded-full text-xs font-mono font-semibold transition-all bg-white/[0.04] text-gray-400 border border-white/10 hover:text-white';
+      } else {
+        btnM.className = 'px-3.5 py-1.5 rounded-full text-xs font-mono font-semibold transition-all bg-cyan-500/20 text-cyan-300 border border-cyan-500/40';
+        btnF.className = 'px-3.5 py-1.5 rounded-full text-xs font-mono font-semibold transition-all bg-white/[0.04] text-gray-400 border border-white/10 hover:text-white';
+      }
+      if (eastAsiaChartInstance) {
+        eastAsiaChartInstance.setOption(buildEastAsiaChartOption(gender), true);
+      }
+    }
+
+    function initEastAsiaChart() {
+      const dom = document.getElementById('chart-east-asia');
+      if (!dom) return;
+      eastAsiaChartInstance = echarts.init(dom);
+      ScrollTrigger.create({
+        trigger: '#chart-east-asia',
+        start: 'top 78%',
+        onEnter: () => {
+          if (!eastAsiaChartRendered) {
+            eastAsiaChartInstance.setOption(buildEastAsiaChartOption('female'));
+            eastAsiaChartRendered = true;
+          }
+        }
+      });
+    }
+
+    /* -------------------------------------------------------------------------
        5. INITIALIZE ALL & RESIZE LISTENER
     ------------------------------------------------------------------------- */
     window.addEventListener('DOMContentLoaded', () => {
@@ -3380,12 +3678,14 @@
       initChinaMapChart();
       initBubbleChart();
       initWorkplaceChart();
+      initEastAsiaChart();
 
       window.addEventListener('resize', () => {
         if (trendChartInstance) trendChartInstance.resize();
         if (chinaMapChartInstance) chinaMapChartInstance.resize();
         if (bubbleChartInstance) bubbleChartInstance.resize();
         if (workplaceChartInstance) workplaceChartInstance.resize();
+        if (eastAsiaChartInstance) eastAsiaChartInstance.resize();
       });
     });
   </script>
