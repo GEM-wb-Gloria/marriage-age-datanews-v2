@@ -1914,7 +1914,7 @@
             </span>
           </div>
 
-          <div id="chart-east-asia" class="w-full h-[440px] sm:h-[480px]"></div>
+          <div id="chart-east-asia" class="w-full h-[450px] sm:h-[490px]" style="height: 460px; min-height: 440px;"></div>
 
           <div class="mt-4 pt-3 border-t border-white/[0.06] flex flex-col sm:flex-row sm:items-center justify-between gap-2 text-[11px] font-mono text-gray-400">
             <div>
@@ -3656,16 +3656,8 @@
       const dom = document.getElementById('chart-east-asia');
       if (!dom) return;
       eastAsiaChartInstance = echarts.init(dom);
-      ScrollTrigger.create({
-        trigger: '#chart-east-asia',
-        start: 'top 78%',
-        onEnter: () => {
-          if (!eastAsiaChartRendered) {
-            eastAsiaChartInstance.setOption(buildEastAsiaChartOption('female'));
-            eastAsiaChartRendered = true;
-          }
-        }
-      });
+      eastAsiaChartInstance.setOption(buildEastAsiaChartOption('female'));
+      eastAsiaChartRendered = true;
     }
 
     /* -------------------------------------------------------------------------
